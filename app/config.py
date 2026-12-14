@@ -121,6 +121,12 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = None
     nlu_confidence_threshold: float = 0.75
 
+    # LLM gateway (app/llm). "off" = the old direct calls, untouched. "shadow" = the old calls
+    # answer the patient and the gateway runs beside them for classify only, its result is logged
+    # and never used (costs one extra classify call per text message while on). "on" = every LLM
+    # call goes through the gateway. Anything else is treated as "off".
+    llm_gateway_mode: str = "off"
+
     # Outbound WhatsApp send pacing (app/messengers/outbound_queue.py, sender.py). Meta's
     # own Cloud API throughput ceiling is commonly cited around 80 messages/sec per business
     # phone number — sending faster than that gets some messages rate-limited (HTTP 429).
