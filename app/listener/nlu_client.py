@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 
@@ -8,6 +9,9 @@ from app.listener.model_config import FALLBACK_NLU, PRIMARY_NLU
 from app.listener.nlu_config import SYSTEM_PROMPT
 from app.listener.nlu_validator import validate_nlu_response
 from app.decision_maker.normalizer import normalize_datetime_to_date, normalize_time_of_day
+from app.llm import gateway as llm_gateway
+from app.llm.budget import TurnBudget
+from app.llm.types import LLMRequest
 
 logger = logging.getLogger("nlu_client")
 
@@ -84,7 +88,77 @@ def _postprocess_entities(result: dict) -> None:
             del entities["time_of_day"]
 
 
+def _hard_fallback() -> dict:
+    """What classify returns when nothing could classify the message (same dict as always)."""
+    return {
+        "intent": "out_of_scope",
+        "entities": {},
+        "confidence": "low",
+        "detected_language": None,
+        "language_confidence": None,
+        "_validated": True,
+        "_had_hallucination": False,
+    }
+
+
 async def classify_message(client: httpx.AsyncClient, text: str) -> dict:
+    """Entry point. settings.llm_gateway_mode picks the path: "off" (default) is the original
+    code below, untouched; "shadow" answers with the original code and runs the gateway beside it
+    for measurement only; "on" classifies through the LLM gateway (app/llm)."""
+    mode = llm_gateway.gateway_mode()
+    if mode == "on":
+        return await _classify_via_gateway(client, text)
+    live = await _classify_direct(client, text)
+    if mode == "shadow":
+        _spawn_shadow(client, text, live)
+    return live
+
+
+async def _classify_via_gateway(client: httpx.AsyncClient, text: str) -> dict:
+    result = await llm_gateway.get_gateway().call(
+        client, LLMRequest(task="classify", system=SYSTEM_PROMPT, user=text, json_mode=True)
+    )
+    if result.ok and result.data:
+        _postprocess_entities(result.data)
+        return validate_nlu_response(result.data, raw_text=text, model_name=result.model or "")
+    logger.error("NLU classification failed through the gateway for utterance: %r. Returning out_of_scope fallback.", text)
+    return _hard_fallback()
+
+
+_shadow_tasks: set = set()
+
+
+def _spawn_shadow(client: httpx.AsyncClient, text: str, live: dict) -> None:
+    task = asyncio.create_task(_shadow_classify(client, text, live))
+    _shadow_tasks.add(task)                      # keep a reference so it is not garbage-collected mid-flight
+    task.add_done_callback(_shadow_tasks.discard)
+
+
+async def _shadow_classify(client: httpx.AsyncClient, text: str, live: dict) -> None:
+    """Runs the gateway beside the live path and logs how it compares. Never changes the reply.
+    Gets its own roomy budget so it measures real provider latency instead of the message's."""
+    try:
+        result = await llm_gateway.get_gateway().call(
+            client, LLMRequest(task="classify", system=SYSTEM_PROMPT, user=text, json_mode=True),
+            turn=TurnBudget(60_000),
+        )
+        shadow_intent = None
+        if result.ok and result.data:
+            shadow_intent = validate_nlu_response(dict(result.data), raw_text=text, model_name=result.model or "")["intent"]
+        logger.info("llm_shadow %s", json.dumps({
+            "ok": result.ok,
+            "live_intent": live.get("intent"),
+            "shadow_intent": shadow_intent,
+            "match": shadow_intent == live.get("intent"),
+            "provider": result.provider,
+            "total_ms": result.total_ms,
+            "fell_back": result.fell_back,
+        }))
+    except Exception:
+        logger.warning("Shadow classification failed", exc_info=True)
+
+
+async def _classify_direct(client: httpx.AsyncClient, text: str) -> dict:
     """Classifies incoming text messages, trying PRIMARY_NLU then FALLBACK_NLU in turn --
     same generic dispatch for both, since both are just provider config dicts (see
     model_config.py); nothing here branches on which provider either one is. Enforces schema
@@ -120,15 +194,7 @@ async def classify_message(client: httpx.AsyncClient, text: str) -> dict:
         "NLU classification failed for utterance: %r. Returning out_of_scope fallback.",
         text,
     )
-    return {
-        "intent": "out_of_scope",
-        "entities": {},
-        "confidence": "low",
-        "detected_language": None,
-        "language_confidence": None,
-        "_validated": True,
-        "_had_hallucination": False,
-    }
+    return _hard_fallback()
 
 
 async def generate_conversational_response(
@@ -157,7 +223,7 @@ async def generate_conversational_response(
 
     user_prompt = f'Patient says: "{user_message}"\nNext Step needed: {step}'
 
-    return await _query_llm_text(client, sys_prompt, user_prompt, PRIMARY_NLU)
+    return await _query_llm_text(client, sys_prompt, user_prompt, PRIMARY_NLU, task="chat")
 
 
 STEP_PROMPT_SYSTEM = """You are a warm, friendly medical receptionist at NexEagle clinic, talking to a patient on WhatsApp.
@@ -217,6 +283,7 @@ async def generate_step_prompt(
         "Write that message now.",
         PRIMARY_NLU,
         timeout=_PHRASE_TIMEOUT_SECONDS,
+        task="phrase",
     )
 
 
@@ -226,7 +293,14 @@ async def _query_llm_text(
     user_prompt: str,
     config: dict,
     timeout: float | None = None,
+    task: str | None = None,
 ) -> str | None:
+    if task and llm_gateway.gateway_mode() == "on":
+        # Through the gateway: the task's own timeout and chain (app/llm/gateway_config.py) apply.
+        result = await llm_gateway.get_gateway().call(
+            client, LLMRequest(task=task, system=system_prompt, user=user_prompt, max_tokens=150, temperature=0.5)
+        )
+        return result.text.strip() if result.ok and result.text else None
     api_key = _get_api_key(config)
     if not api_key:
         return None
@@ -346,7 +420,7 @@ async def disambiguate_specialty(client: httpx.AsyncClient, query: str, valid_ca
         f"Options:\n{options}"
     )
     answer = await _query_llm_text(
-        client, system_prompt, f'Patient typed: "{query}"', PRIMARY_NLU, timeout=3.0
+        client, system_prompt, f'Patient typed: "{query}"', PRIMARY_NLU, timeout=3.0, task="disambiguate"
     )
     if not answer:
         return None
