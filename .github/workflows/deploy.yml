@@ -22,6 +22,10 @@
 #                            secret entirely for anonymous access (PublicApiKeyFilter allows
 #                            it) — do NOT set it to a placeholder like "NA"; any non-empty
 #                            value gets sent as a real key and a non-matching one gets 401'd
+#   HMS_BOT_SERVICE_KEY      optional — easyHMSAPI's Internal:BotServiceKey (its DEV_BOT_SERVICE_KEY /
+#                            PROD_BOT_SERVICE_KEY secret, same value). Sent as X-Bot-Service-Key so this bot's
+#                            calls get their own, much higher rate-limit bucket there instead of the shared
+#                            20/min-per-IP one. Omit it and nothing changes.
 #   HEALTH_WIKI_INTERNAL_KEY optional — easyHMSAPI's Health Wiki internal key (same value as its
 #                            Internal:HealthArticlesKey). When set, WhatsApp delivery status callbacks are
 #                            passed on so the CMS can show "not delivered". Omit to leave it off.
@@ -116,6 +120,7 @@ jobs:
           REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
           SQLSERVER_CONN_STRING_DEV: ${{ secrets.SQLSERVER_CONN_STRING_DEV }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          HMS_BOT_SERVICE_KEY: ${{ secrets.HMS_BOT_SERVICE_KEY }}
           HEALTH_WIKI_INTERNAL_KEY: ${{ secrets.HEALTH_WIKI_INTERNAL_KEY }}
           INTERNAL_EVENTS_TOKEN: ${{ secrets.INTERNAL_EVENTS_TOKEN }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
@@ -131,7 +136,7 @@ jobs:
           username: ${{ secrets.DEV_SSH_USER }}
           password: ${{ secrets.DEV_SSH_PASSWORD }}
           port: 22
-          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,SQLSERVER_CONN_STRING_DEV,HMS_API_KEY,HEALTH_WIKI_INTERNAL_KEY,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,VITA_API_URL,VITA_API_KEY,VITA_ALLOWED_PHONES
+          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,SQLSERVER_CONN_STRING_DEV,HMS_API_KEY,HMS_BOT_SERVICE_KEY,HEALTH_WIKI_INTERNAL_KEY,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,VITA_API_URL,VITA_API_KEY,VITA_ALLOWED_PHONES
           script: |
             set -e
             cd "$DEPLOY_PATH"
@@ -166,6 +171,7 @@ jobs:
               printf 'REDIS_PASSWORD=%s\n' "$REDIS_PASSWORD"
               printf 'SQLSERVER_CONN_STRING=%s\n' "$SQLSERVER_CONN_STRING_DEV"
               printf 'HMS_API_KEY=%s\n' "$HMS_API_KEY"
+              printf 'HMS_BOT_SERVICE_KEY=%s\n' "$HMS_BOT_SERVICE_KEY"
               printf 'HEALTH_WIKI_INTERNAL_KEY=%s\n' "$HEALTH_WIKI_INTERNAL_KEY"
               printf 'INTERNAL_EVENTS_TOKEN=%s\n' "$INTERNAL_EVENTS_TOKEN"
               printf 'SARVAM_API_KEY=%s\n' "$SARVAM_API_KEY"
