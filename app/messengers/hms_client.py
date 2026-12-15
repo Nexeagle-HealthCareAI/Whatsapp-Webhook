@@ -88,6 +88,8 @@ def _headers() -> dict[str, str]:
     headers = {"Accept": "application/json"}
     if settings.hms_api_key:
         headers["X-Api-Key"] = settings.hms_api_key
+    if settings.hms_bot_service_key:
+        headers["X-Bot-Service-Key"] = settings.hms_bot_service_key
     return headers
 
 
