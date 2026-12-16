@@ -45,6 +45,10 @@
 #                            secret entirely for anonymous access (PublicApiKeyFilter allows
 #                            it) — do NOT set it to a placeholder like "NA"; any non-empty
 #                            value gets sent as a real key and a non-matching one gets 401'd
+#   HMS_BOT_SERVICE_KEY      optional — easyHMSAPI's Internal:BotServiceKey (its DEV_BOT_SERVICE_KEY /
+#                            PROD_BOT_SERVICE_KEY secret, same value). Sent as X-Bot-Service-Key so this bot's
+#                            calls get their own, much higher rate-limit bucket there instead of the shared
+#                            20/min-per-IP one. Omit it and nothing changes.
 #   WHATSAPP_DISPLAY_NUMBER  optional — dialable wa.me number (E.164, no leading +) for
 #                            GET /c/{hospital_code}. Omit until you're ready to print QR
 #                            codes; that route degrades to a friendly error until it's set.
@@ -193,6 +197,7 @@ jobs:
           REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
           PROD_DB_CONNECTION: ${{ secrets.PROD_DB_CONNECTION }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          HMS_BOT_SERVICE_KEY: ${{ secrets.HMS_BOT_SERVICE_KEY }}
           HMS_API_BASE_URL: ${{ vars.PROD_HMS_API_BASE_URL || 'https://1hms-api.nexeagle.com' }}
           SYMPTOM_API_BASE_URL: ${{ vars.PROD_SYMPTOM_API_BASE_URL || 'http://host.docker.internal:8081' }}
           INTERNAL_EVENTS_TOKEN: ${{ secrets.INTERNAL_EVENTS_TOKEN }}
@@ -208,7 +213,7 @@ jobs:
           username: ${{ secrets.PROD_SSH_USER }}
           key_path: /tmp/deploy_key
           port: 22
-          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,PROD_DB_CONNECTION,HMS_API_KEY,HMS_API_BASE_URL,SYMPTOM_API_BASE_URL,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,LOCATION_API_BASE_URL
+          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,PROD_DB_CONNECTION,HMS_API_KEY,HMS_BOT_SERVICE_KEY,HMS_API_BASE_URL,SYMPTOM_API_BASE_URL,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,LOCATION_API_BASE_URL
           script: |
             set -e
             cd "$DEPLOY_PATH"
@@ -242,6 +247,7 @@ jobs:
               printf 'REDIS_PASSWORD=%s\n' "$REDIS_PASSWORD"
               printf 'SQLSERVER_CONN_STRING=%s\n' "$PROD_DB_CONNECTION"
               printf 'HMS_API_KEY=%s\n' "$HMS_API_KEY"
+              printf 'HMS_BOT_SERVICE_KEY=%s\n' "$HMS_BOT_SERVICE_KEY"
               printf 'HMS_API_BASE_URL=%s\n' "$HMS_API_BASE_URL"
               printf 'SYMPTOM_API_BASE_URL=%s\n' "$SYMPTOM_API_BASE_URL"
               printf 'INTERNAL_EVENTS_TOKEN=%s\n' "$INTERNAL_EVENTS_TOKEN"

@@ -21,6 +21,7 @@ from app.decision_maker.resolver import resolve_doctor
 from app.config import settings
 from app.messengers.hms_client import HmsApiError
 from app import nlu_client, safety
+from app.llm import gateway as llm_gateway
 from app.referee import intent_router, flow_policy
 from app.model_config import PRIMARY_NLU
 from app.i18n import LANGUAGE_LABELS, LANG_PROMPT, t
@@ -1039,6 +1040,8 @@ async def handle_message(
     same order with the exact same early-return semantics -- no behavior changed, only where
     each piece of it lives. Each _maybe_handle_* helper returns True when it already sent a
     response and this turn is over."""
+    # One shared LLM deadline for everything this message triggers (no-op unless the gateway is on).
+    llm_gateway.begin_turn()
     if message_id:
         try:
             await whatsapp_client.send_typing_indicator(client, message_id)

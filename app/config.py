@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     # Optional — PublicApiKeyFilter lets anonymous callers through; a key just makes this
     # bot's traffic identifiable/revocable. Unset is fine.
     hms_api_key: str | None = None
+    # Shared key for easyHMSAPI's bot tier (its Internal:BotServiceKey). Sent as X-Bot-Service-Key so the bot's
+    # calls to /public/* are counted in their own, much higher rate-limit bucket instead of the 20/min-per-IP one
+    # that every WhatsApp patient would otherwise share, since they all arrive from this one address.
+    # Unset (the default) sends nothing and changes nothing.
+    hms_bot_service_key: str | None = None
     # Health Wiki WhatsApp delivery status. Meta sends "delivered/read/failed" callbacks for EVERY message this
     # number sends, including the Health Wiki templates that easyHMSAPI sends. Those are passed on to easyHMSAPI's
     # key-protected /internal/health-wiki/notifications/delivery so the CMS can show "not delivered". Unset (the
@@ -120,6 +125,12 @@ class Settings(BaseSettings):
     groq_api_key: str | None = None
     gemini_api_key: str | None = None
     nlu_confidence_threshold: float = 0.75
+
+    # LLM gateway (app/llm). "off" = the old direct calls, untouched. "shadow" = the old calls
+    # answer the patient and the gateway runs beside them for classify only, its result is logged
+    # and never used (costs one extra classify call per text message while on). "on" = every LLM
+    # call goes through the gateway. Anything else is treated as "off".
+    llm_gateway_mode: str = "off"
 
     # Outbound WhatsApp send pacing (app/messengers/outbound_queue.py, sender.py). Meta's
     # own Cloud API throughput ceiling is commonly cited around 80 messages/sec per business

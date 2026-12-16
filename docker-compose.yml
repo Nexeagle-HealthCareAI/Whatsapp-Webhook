@@ -23,6 +23,7 @@ services:
       REDIS_URL: "redis://:${REDIS_PASSWORD}@redis:6379/0"
       HMS_API_BASE_URL: "${HMS_API_BASE_URL:-https://1hms-dev-api.nexeagle.com}"
       HMS_API_KEY: "${HMS_API_KEY:-}"
+      HMS_BOT_SERVICE_KEY: "${HMS_BOT_SERVICE_KEY:-}"
       # Optional: passes WhatsApp delivery statuses of the Health Wiki's messages on to easyHMSAPI (see app/front_door/whatsapp_ingest.py).
       HEALTH_WIKI_INTERNAL_KEY: "${HEALTH_WIKI_INTERNAL_KEY:-}"
       SQLSERVER_CONN_STRING: "${SQLSERVER_CONN_STRING}"
@@ -64,6 +65,7 @@ services:
       REDIS_URL: "redis://:${REDIS_PASSWORD}@redis:6379/0"
       HMS_API_BASE_URL: "${HMS_API_BASE_URL:-https://1hms-dev-api.nexeagle.com}"
       HMS_API_KEY: "${HMS_API_KEY:-}"
+      HMS_BOT_SERVICE_KEY: "${HMS_BOT_SERVICE_KEY:-}"
       SQLSERVER_CONN_STRING: "${SQLSERVER_CONN_STRING}"
       SYMPTOM_API_BASE_URL: "${SYMPTOM_API_BASE_URL:-http://host.docker.internal:84}"
       # Peer-review H5: previously hardcoded to the dev subdomain in app/config.py with no
@@ -148,6 +150,7 @@ services:
       REDIS_URL: "redis://:${REDIS_PASSWORD}@redis:6379/0"
       HMS_API_BASE_URL: "${HMS_API_BASE_URL:-https://1hms-dev-api.nexeagle.com}"
       HMS_API_KEY: "${HMS_API_KEY:-}"
+      HMS_BOT_SERVICE_KEY: "${HMS_BOT_SERVICE_KEY:-}"
       SQLSERVER_CONN_STRING: "${SQLSERVER_CONN_STRING}"
       INTERNAL_EVENTS_TOKEN: "${INTERNAL_EVENTS_TOKEN}"
 
