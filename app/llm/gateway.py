@@ -23,6 +23,7 @@ from typing import Callable
 import httpx
 
 from app.llm import budget as budget_mod
+from app.llm import trace as trace_mod
 from app.llm.breaker import CircuitBreaker
 from app.llm.budget import MIN_ATTEMPT_MS, TurnBudget
 from app.llm.gateway_config import GatewayConfig, default_config, validate
@@ -154,21 +155,21 @@ class LLMGateway:
             breaker.release_probe()
 
     def _trace(self, request: LLMRequest, result: LLMResult) -> None:
-        """One structured line per call. Message text is never logged."""
+        """One event per call, handed to every trace sink (app/llm/trace.py). Message text is never in it."""
         for a in result.attempts:
             self.stats[(request.task, a.provider, (a.kind.value if a.kind else "ok"))] += 1
-        logger.info("llm_call %s", json.dumps({
-            "task": request.task,
-            "ok": result.ok,
-            "provider": result.provider,
-            "model": result.model,
-            "fell_back": result.fell_back,
-            "total_ms": result.total_ms,
-            "attempts": [
-                {"p": a.provider, "ms": a.latency_ms, "err": a.kind.value if a.kind else None, "status": a.status}
+        trace_mod.emit(trace_mod.CallTrace(
+            task=request.task,
+            ok=result.ok,
+            provider=result.provider,
+            model=result.model,
+            fell_back=result.fell_back,
+            total_ms=result.total_ms,
+            attempts=[
+                trace_mod.AttemptTrace(a.provider, a.model, a.latency_ms, a.kind.value if a.kind else None, a.status)
                 for a in result.attempts
             ],
-        }))
+        ))
 
 
 def gateway_mode() -> str:
