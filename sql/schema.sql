@@ -232,4 +232,25 @@ BEGIN
 END
 GO
 
-
+-- One row per LLM gateway call (app/llm/trace_store.py), written only when LLM_CALL_LOG=1.
+-- Holds timings, providers and error kinds, never message text or phone numbers, so it can be kept
+-- and queried freely. `origin` is the gateway mode at the time: 'shadow' (runs beside the live path)
+-- or 'on'. Grows with traffic: purge with
+--   DELETE FROM dbo.llm_call_log WHERE created_at < DATEADD(day, -90, SYSUTCDATETIME());
+IF OBJECT_ID('dbo.llm_call_log') IS NULL
+BEGIN
+    CREATE TABLE dbo.llm_call_log (
+        id BIGINT IDENTITY(1,1) PRIMARY KEY,
+        created_at DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+        origin NVARCHAR(10) NOT NULL,
+        task NVARCHAR(30) NOT NULL,
+        ok BIT NOT NULL,
+        provider NVARCHAR(50) NULL,
+        model NVARCHAR(100) NULL,
+        fell_back BIT NOT NULL,
+        total_ms INT NOT NULL,
+        attempts_json NVARCHAR(MAX) NOT NULL
+    );
+    CREATE INDEX IX_llm_call_log_created ON dbo.llm_call_log(created_at DESC);
+END
+GO
