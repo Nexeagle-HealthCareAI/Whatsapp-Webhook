@@ -131,6 +131,9 @@ class Settings(BaseSettings):
     # and never used (costs one extra classify call per text message while on). "on" = every LLM
     # call goes through the gateway. Anything else is treated as "off".
     llm_gateway_mode: str = "off"
+    # Also save every gateway call (timings, providers, error kinds; never message text) to dbo.llm_call_log,
+    # off the message path (app/llm/trace_store.py). Only has an effect while llm_gateway_mode is shadow or on.
+    llm_call_log: bool = False
 
     # Outbound WhatsApp send pacing (app/messengers/outbound_queue.py, sender.py). Meta's
     # own Cloud API throughput ceiling is commonly cited around 80 messages/sec per business
