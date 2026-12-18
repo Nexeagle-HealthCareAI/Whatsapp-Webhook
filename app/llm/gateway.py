@@ -24,6 +24,7 @@ import httpx
 
 from app.llm import budget as budget_mod
 from app.llm import trace as trace_mod
+from app.llm import trace_store
 from app.llm.breaker import CircuitBreaker
 from app.llm.budget import MIN_ATTEMPT_MS, TurnBudget
 from app.llm.gateway_config import GatewayConfig, default_config, validate
@@ -193,4 +194,5 @@ def get_gateway() -> LLMGateway:
     global _gateway
     if _gateway is None:
         _gateway = LLMGateway()
+        trace_store.enable_if_configured()
     return _gateway
