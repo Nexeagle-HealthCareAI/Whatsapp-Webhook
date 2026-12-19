@@ -12,6 +12,7 @@ from app.decision_maker.normalizer import normalize_datetime_to_date, normalize_
 from app.llm import gateway as llm_gateway
 from app.llm.budget import TurnBudget
 from app.llm.types import LLMRequest
+from app.listener import tier1_rules
 
 logger = logging.getLogger("nlu_client")
 
@@ -111,6 +112,7 @@ async def classify_message(client: httpx.AsyncClient, text: str) -> dict:
     live = await _classify_direct(client, text)
     if mode == "shadow":
         _spawn_shadow(client, text, live)
+        tier1_rules.shadow_log(text, live.get("intent"))   # would a Tier 1 rule have answered? log only
     return live
 
 
