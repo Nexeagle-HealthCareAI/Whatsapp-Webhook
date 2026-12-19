@@ -1,0 +1,142 @@
+{"text": "Hello", "step": null, "label": "greeting"}
+{"text": "hello!", "step": null, "label": "greeting"}
+{"text": "Hi", "step": null, "label": "greeting"}
+{"text": "hi", "step": null, "label": "greeting"}
+{"text": "Hii", "step": null, "label": "greeting"}
+{"text": "Hiii", "step": null, "label": "greeting"}
+{"text": "Hey", "step": null, "label": "greeting"}
+{"text": "hey", "step": null, "label": "greeting"}
+{"text": "Helo", "step": null, "label": "greeting"}
+{"text": "hlo", "step": null, "label": "greeting"}
+{"text": "Namaste", "step": null, "label": "greeting"}
+{"text": "namaste ji", "step": null, "label": "greeting"}
+{"text": "Namaskar", "step": null, "label": "greeting"}
+{"text": "Pranam", "step": null, "label": "greeting"}
+{"text": "Good morning", "step": null, "label": "greeting"}
+{"text": "good evening", "step": null, "label": "greeting"}
+{"text": "Good afternoon", "step": null, "label": "greeting"}
+{"text": "GM", "step": null, "label": "greeting"}
+{"text": "नमस्ते", "step": null, "label": "greeting"}
+{"text": "नमस्कार", "step": null, "label": "greeting"}
+{"text": "हेलो", "step": null, "label": "greeting"}
+{"text": "हाय", "step": null, "label": "greeting"}
+{"text": "Hello sir", "step": null, "label": "greeting"}
+{"text": "Hi doctor", "step": null, "label": "greeting"}
+{"text": "😊 hi 👋", "step": null, "label": "greeting"}
+{"text": "Hello!!!", "step": null, "label": "greeting"}
+{"text": "hi.", "step": null, "label": "greeting"}
+{"text": "Thanks", "step": null, "label": "thanks"}
+{"text": "thanks!", "step": null, "label": "thanks"}
+{"text": "Thank you", "step": null, "label": "thanks"}
+{"text": "thank you so much", "step": null, "label": "thanks"}
+{"text": "thank you very much", "step": null, "label": "thanks"}
+{"text": "Thankyou", "step": null, "label": "thanks"}
+{"text": "thanku", "step": null, "label": "thanks"}
+{"text": "thx", "step": null, "label": "thanks"}
+{"text": "Shukriya", "step": null, "label": "thanks"}
+{"text": "dhanyavad", "step": null, "label": "thanks"}
+{"text": "Dhanyawad", "step": null, "label": "thanks"}
+{"text": "धन्यवाद", "step": null, "label": "thanks"}
+{"text": "शुक्रिया", "step": null, "label": "thanks"}
+{"text": "thanks ji", "step": null, "label": "thanks"}
+{"text": "Thank you sir", "step": null, "label": "thanks"}
+{"text": "🙏 thanks", "step": null, "label": "thanks"}
+{"text": "Bye", "step": null, "label": "bye"}
+{"text": "bye bye", "step": null, "label": "bye"}
+{"text": "Goodbye", "step": null, "label": "bye"}
+{"text": "good bye", "step": null, "label": "bye"}
+{"text": "Tata", "step": null, "label": "bye"}
+{"text": "alvida", "step": null, "label": "bye"}
+{"text": "ok bye", "step": null, "label": "bye"}
+{"text": "see you", "step": null, "label": "bye"}
+{"text": "अलविदा", "step": null, "label": "bye"}
+{"text": "Yes", "step": "confirming", "label": "yes"}
+{"text": "yes", "step": "confirming", "label": "yes"}
+{"text": "Y", "step": "confirming", "label": "yes"}
+{"text": "yeah", "step": "confirming", "label": "yes"}
+{"text": "Haan", "step": "confirming", "label": "yes"}
+{"text": "haan ji", "step": "confirming", "label": "yes"}
+{"text": "Ha", "step": "confirming", "label": "yes"}
+{"text": "Ji", "step": "confirming", "label": "yes"}
+{"text": "ji haan", "step": "confirming", "label": "yes"}
+{"text": "Theek hai", "step": "confirming", "label": "yes"}
+{"text": "thik hai", "step": "confirming", "label": "yes"}
+{"text": "ok", "step": "confirming", "label": "yes"}
+{"text": "Okay", "step": "confirming", "label": "yes"}
+{"text": "confirm", "step": "confirming", "label": "yes"}
+{"text": "Confirmed", "step": "confirming", "label": "yes"}
+{"text": "हाँ", "step": "confirming", "label": "yes"}
+{"text": "हां", "step": "confirming", "label": "yes"}
+{"text": "ठीक है", "step": "confirming", "label": "yes"}
+{"text": "जी", "step": "confirming", "label": "yes"}
+{"text": "No", "step": "confirming", "label": "no"}
+{"text": "no", "step": "confirming", "label": "no"}
+{"text": "N", "step": "confirming", "label": "no"}
+{"text": "nope", "step": "confirming", "label": "no"}
+{"text": "Nahi", "step": "confirming", "label": "no"}
+{"text": "nahi", "step": "confirming", "label": "no"}
+{"text": "nahin", "step": "confirming", "label": "no"}
+{"text": "nhi", "step": "confirming", "label": "no"}
+{"text": "na", "step": "confirming", "label": "no"}
+{"text": "नहीं", "step": "confirming", "label": "no"}
+{"text": "नही", "step": "confirming", "label": "no"}
+{"text": "ना", "step": "confirming", "label": "no"}
+{"text": "back", "step": null, "label": "back"}
+{"text": "Back", "step": null, "label": "back"}
+{"text": "go back", "step": null, "label": "back"}
+{"text": "previous", "step": null, "label": "back"}
+{"text": "wapas", "step": null, "label": "back"}
+{"text": "Piche", "step": null, "label": "back"}
+{"text": "peeche", "step": null, "label": "back"}
+{"text": "menu", "step": null, "label": "back"}
+{"text": "Main menu", "step": null, "label": "back"}
+{"text": "पीछे", "step": null, "label": "back"}
+{"text": "वापस", "step": null, "label": "back"}
+{"text": "मेनू", "step": null, "label": "back"}
+{"text": "cancel my appointment", "step": null, "label": "cancel"}
+{"text": "Cancel appointment", "step": null, "label": "cancel"}
+{"text": "cancel booking", "step": null, "label": "cancel"}
+{"text": "cancel the appointment", "step": null, "label": "cancel"}
+{"text": "appointment cancel", "step": null, "label": "cancel"}
+{"text": "appointment cancel karna hai", "step": null, "label": "cancel"}
+{"text": "mera appointment cancel", "step": null, "label": "cancel"}
+{"text": "mera appointment cancel karna hai", "step": null, "label": "cancel"}
+{"text": "booking cancel kar do", "step": null, "label": "cancel"}
+{"text": "meri booking cancel", "step": null, "label": "cancel"}
+{"text": "hi I need a cardiologist", "step": null, "label": "none"}
+{"text": "hello, I want to book an appointment", "step": null, "label": "none"}
+{"text": "hi doctor sharma available hai kya", "step": null, "label": "none"}
+{"text": "good morning I have fever", "step": null, "label": "none"}
+{"text": "namaste mujhe dard hai", "step": null, "label": "none"}
+{"text": "thanks but I want to cancel", "step": null, "label": "none"}
+{"text": "thank you, can I change the doctor", "step": null, "label": "none"}
+{"text": "thanks for the help, book tomorrow", "step": null, "label": "none"}
+{"text": "bye the way what is the fee", "step": null, "label": "none"}
+{"text": "back pain ho raha hai", "step": null, "label": "none"}
+{"text": "back pain doctor", "step": null, "label": "none"}
+{"text": "menu me kya hai doctors ki list dikhao", "step": null, "label": "none"}
+{"text": "no appointment available kya", "step": null, "label": "none"}
+{"text": "nahi mujhe dusra doctor chahiye", "step": null, "label": "none"}
+{"text": "no I want evening slot", "step": null, "label": "none"}
+{"text": "haan par kal nahi parso chahiye", "step": null, "label": "none"}
+{"text": "yes but change the time", "step": null, "label": "none"}
+{"text": "ok book karo kal subah", "step": null, "label": "none"}
+{"text": "ok and what is the fee", "step": null, "label": "none"}
+{"text": "yes doctor sharma", "step": null, "label": "none"}
+{"text": "ji mujhe gynaecologist chahiye", "step": null, "label": "none"}
+{"text": "cancel kar do", "step": null, "label": "none"}
+{"text": "cancel", "step": null, "label": "none"}
+{"text": "quit", "step": null, "label": "none"}
+{"text": "cancel my pain please", "step": null, "label": "none"}
+{"text": "yes", "step": "choosing_location", "label": "none"}
+{"text": "yes", "step": null, "label": "none"}
+{"text": "haan", "step": "choosing_location", "label": "none"}
+{"text": "haan", "step": null, "label": "none"}
+{"text": "no", "step": "choosing_location", "label": "none"}
+{"text": "no", "step": null, "label": "none"}
+{"text": "nahi", "step": "choosing_location", "label": "none"}
+{"text": "nahi", "step": null, "label": "none"}
+{"text": "ok", "step": "choosing_location", "label": "none"}
+{"text": "ok", "step": null, "label": "none"}
+{"text": "ji", "step": "choosing_location", "label": "none"}
+{"text": "ji", "step": null, "label": "none"}
