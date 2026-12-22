@@ -198,9 +198,12 @@ jobs:
           PROD_DB_CONNECTION: ${{ secrets.PROD_DB_CONNECTION }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
           HMS_BOT_SERVICE_KEY: ${{ secrets.HMS_BOT_SERVICE_KEY }}
-          # GitHub Actions *variables* (Settings > Secrets and variables > Actions > Variables), not secrets. Unset = off.
-          LLM_GATEWAY_MODE: ${{ vars.LLM_GATEWAY_MODE }}
-          LLM_CALL_LOG: ${{ vars.LLM_CALL_LOG }}
+          # GitHub Actions *variables* (Settings > Secrets and variables > Actions > Variables), not secrets.
+          # Prod reads its OWN PROD_-prefixed variables, NOT the repository-wide LLM_GATEWAY_MODE / LLM_CALL_LOG
+          # that dev uses (those are set to shadow / 1), so a dev setting can never switch prod on by accident.
+          # Unset = off.
+          LLM_GATEWAY_MODE: ${{ vars.PROD_LLM_GATEWAY_MODE }}
+          LLM_CALL_LOG: ${{ vars.PROD_LLM_CALL_LOG }}
           HMS_API_BASE_URL: ${{ vars.PROD_HMS_API_BASE_URL || 'https://1hms-api.nexeagle.com' }}
           SYMPTOM_API_BASE_URL: ${{ vars.PROD_SYMPTOM_API_BASE_URL || 'http://host.docker.internal:8081' }}
           INTERNAL_EVENTS_TOKEN: ${{ secrets.INTERNAL_EVENTS_TOKEN }}
