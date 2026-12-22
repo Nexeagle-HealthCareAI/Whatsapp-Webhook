@@ -42,7 +42,7 @@ CMS Web page  ->  CMS API  ->  bot: GET /internal/obs/summary  ->  SELECT aggreg
 
 - New controller `BotObservabilityController`, `GET /api/v1/bot-observability/summary?env=dev|prod&hours=24`.
 - Permission `BotObservability.View` (new row in the CMS permission seed, given to the admin role only at first).
-- Calls the bot with a 5 s timeout, no retry; the bot's URL and token per environment come from CMS API configuration (secrets, never to the browser). CMS dev calls bot dev, CMS prod calls bot prod; `env` is not a free choice for a user who lacks access to it.
+- Calls the bot locally on the same VM (section 9) with a 5 s timeout, no retry; the bot's URL and token per environment come from CMS API configuration (secrets, never to the browser). CMS dev calls bot dev, CMS prod calls bot prod; `env` is not a free choice for a user who lacks access to it.
 - Failure: bot unreachable, 401 or timeout becomes a clear `bot_unreachable` answer, not a 500.
 
 ## 5. CMS Web
