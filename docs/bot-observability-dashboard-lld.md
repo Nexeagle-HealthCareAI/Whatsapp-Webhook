@@ -27,11 +27,11 @@ CMS Web page  ->  CMS API  ->  bot: GET /internal/obs/summary  ->  SELECT aggreg
 `GET /internal/obs/summary?hours=24` served by the FastAPI container, next to `hms_events` (same internal-token pattern).
 
 - **Auth:** header `X-Internal-Token`, compared in constant time against a new secret `OBS_INTERNAL_TOKEN` (env only, never in code or logs). Missing or wrong token: 401. If the secret is not set, the endpoint answers 404, so it is off by default.
-- **Window:** `hours` is one of 1, 6, 24, 72, 168; anything else is 400. The query always has a `created_at >=` bound and returns aggregates only, never rows.
+- **Window:** `hours` is one of 1, 6, 24, 72, 168; anything else is 400 (a value that is not a number is 422, FastAPI's own check). One request reads at most 100,000 rows; if there are more, `truncated` is `true`. The query always has a `created_at >=` bound and returns aggregates only, never rows.
 - **Response (JSON):**
-  - `window_hours`, `generated_at`, `call_log_enabled`, `rows_in_window`
+  - `window_hours`, `generated_at`, `call_log_enabled`, `rows_in_window`, `truncated`
   - `by_task[]`: `task`, `calls`, `ok_rate`, `p50_ms`, `p95_ms`, `p99_ms`, `fallback_rate`
-  - `by_provider[]`: `provider`, `calls_as_final`, and `errors` by kind (timeout, rate_limited, no_key, client_4xx, model_gone, breaker_open, other), read from `attempts_json`
+  - `by_provider[]`: `provider`, `calls_as_final`, and `errors`, a map of every error kind seen to its count (timeout, rate_limited, no_key, client_4xx, model_gone, breaker_open, and so on), read from `attempts_json`
   - `hourly[]`: `hour`, `calls`, `p95_ms`, `fallbacks`, `errors`
   - `target`: `{ "p95_ms": 3000 }` from the design target, so the page can mark a miss
 - **Privacy:** the table holds timings, providers, models and error kinds only (no message text, no phone number), and the endpoint returns counts and percentiles, so the response holds no personal data.
