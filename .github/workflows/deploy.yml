@@ -65,6 +65,15 @@ on:
     branches: [dev]
   workflow_dispatch:
 
+# Only one dev deploy runs at a time. Two merges a few seconds apart used to start two
+# `docker compose up` runs on the same VM; the second one hit a container the first had just
+# recreated, failed, and left the bot containers stuck in "Created" (bot down). A waiting run is
+# kept and a newer waiting run replaces it, so the latest dev code is always the last deployed.
+# cancel-in-progress is false on purpose: a deploy that is half done must never be cut off.
+concurrency:
+  group: deploy-dev-vm
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
