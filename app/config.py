@@ -134,6 +134,8 @@ class Settings(BaseSettings):
     # Also save every gateway call (timings, providers, error kinds; never message text) to dbo.llm_call_log,
     # off the message path (app/llm/trace_store.py). Only has an effect while llm_gateway_mode is shadow or on.
     llm_call_log: bool = False
+    # Token for GET /internal/obs/summary (CMS dashboard). Unset = the endpoint answers 404, i.e. off.
+    obs_internal_token: str = ""
 
     # Outbound WhatsApp send pacing (app/messengers/outbound_queue.py, sender.py). Meta's
     # own Cloud API throughput ceiling is commonly cited around 80 messages/sec per business

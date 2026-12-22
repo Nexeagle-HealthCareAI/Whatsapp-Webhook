@@ -38,6 +38,8 @@ services:
       # Set from the repo's GitHub Actions variables LLM_GATEWAY_MODE / LLM_CALL_LOG (see the deploy workflows).
       LLM_GATEWAY_MODE: "${LLM_GATEWAY_MODE:-off}"
       LLM_CALL_LOG: "${LLM_CALL_LOG:-0}"
+      # CMS dashboard endpoint (app/front_door/obs.py). Empty = the endpoint is off (404).
+      OBS_INTERNAL_TOKEN: "${OBS_INTERNAL_TOKEN:-}"
       # Only this service serves GET /c/{hospital_code} (worker.py never mounts the FastAPI
       # app) -- optional, see app/config.py for why an unset value degrades gracefully.
       WHATSAPP_DISPLAY_NUMBER: "${WHATSAPP_DISPLAY_NUMBER:-}"
