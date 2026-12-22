@@ -1,0 +1,223 @@
+{"text": "Hellooo", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Heyy", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Hii ji", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "hello ji", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Hlw", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Hallo", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Helo sir", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Hi team", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Namaste doctor", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Namaskaram", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Good night", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "good morning sir", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Good evening ji", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "हाय", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "हैलो", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "नमस्ते ji", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "হ্যালো", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "নমস্কার", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "hey doctor", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "HELLO", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "HI", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "hiiii", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Hi!", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "hello.", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "good afternoon sir", "step": null, "label": "greeting", "source": "synthetic_candidate"}
+{"text": "Thanks a lot", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thank u", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Thank you ji", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thanks sir", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Thankyou so much", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thx ji", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "tnx", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "ty", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Shukria", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "shukriya ji", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Dhanyavaad", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "dhanyavad sir", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "धन्यवाद जी", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "ধন্যবাদ", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Thank you so much sir", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thanks team", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thanks doctor", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Thanks!!", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thank you!", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Thank U", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "THANKS", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Thank you very much", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thanks madam", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "shukriya mam", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "thank you team", "step": null, "label": "thanks", "source": "synthetic_candidate"}
+{"text": "Bye bye", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "byee", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Bye ji", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "bye sir", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Goodbye", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "good bye", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "tata", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Tata ji", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "alvida", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "ok bye", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "okay bye", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "see you", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Byeee", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "bye team", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "अलविदा", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "বিদায়", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "bye doctor", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Bye!", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "bye.", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Okay bye ji", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "TATA", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Bye madam", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "bye mam", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "byeeee", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Goodbye sir", "step": null, "label": "bye", "source": "synthetic_candidate"}
+{"text": "Back", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "go back", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "Previous", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "prev", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "wapas", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "wapis", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "wapas jao", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "Piche", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "piche jao", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "peeche", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "pichhe", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "menu", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "main menu", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "Main Menu", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "पीछे", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "वापस", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "मेनू", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "পিছনে", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "ফিরে যান", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "BACK", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "back ji", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "go back sir", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "previous ji", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "wapas jao ji", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "menu ji", "step": null, "label": "back", "source": "synthetic_candidate"}
+{"text": "cancel my appointment", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "Cancel appointment", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel the appointment", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel this booking", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "Cancel my booking", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel booking", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "appointment cancel", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "Appointment cancel karo", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "my appointment cancel", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "mera appointment cancel", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "meri booking cancel", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "booking cancel kar do", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "appointment cancel karna hai", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "appointment cancel kar do", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "mera appt cancel", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel my appt", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "booking cancel karna h", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "Appointment cancel karo ji", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel appointment sir", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "Cancel My Appointment", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "CANCEL MY APPOINTMENT", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel the booking", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "cancel this appointment", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "my booking cancel", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "meri appointment cancel karna hai", "step": null, "label": "cancel", "source": "synthetic_candidate"}
+{"text": "Yes", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "yes", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "Y", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "yeah", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "yep", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "yup", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "sure", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "Ok", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "okay", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "confirm", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "confirmed", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "Haan", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "haan ji", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "ji haan", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "Ji", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "Theek hai", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "thik hai", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "theek", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "हाँ", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "हां", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "जी", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "ठीक है", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "হ্যাঁ", "step": "confirming", "label": "yes", "source": "synthetic_candidate"}
+{"text": "ঠিক আছে", "step": "confirming_language", "label": "yes", "source": "synthetic_candidate"}
+{"text": "ok done", "step": "confirming_followup_booking", "label": "yes", "source": "synthetic_candidate"}
+{"text": "No", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "no", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "N", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "nope", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "nah", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "Nahi", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "nahin", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "nhi", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "na", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "nahi ji", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "नहीं", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "नही", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "ना", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "না", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "nope ji", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "NO", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "Nahin ji", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "no ji", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "Nhi ji", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "nah ji", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "Na ji", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "NAHI", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "No!", "step": "confirming_language", "label": "no", "source": "synthetic_candidate"}
+{"text": "no.", "step": "confirming_followup_booking", "label": "no", "source": "synthetic_candidate"}
+{"text": "nahi.", "step": "confirming", "label": "no", "source": "synthetic_candidate"}
+{"text": "hi I want a cardiologist", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "hello mujhe appointment chahiye", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "hi, doctor Nizami hai kya", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "good morning mujhe bukhar hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "namaste mujhe pet dard hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "thanks, ab dusra doctor dikhao", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "thank you but cancel karna hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "thanks bye", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "bye the way fee kitni hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "back pain hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "back pain ke liye doctor", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "menu mein kya hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "wapas doctor list dikhao", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "no appointment available hai kya", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "nahi mujhe dusra doctor chahiye", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "no, evening slot chahiye", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "haan lekin kal nahi parso", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "yes but change time", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "ok kal subah book karo", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "ok fee kitni hai", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "cancel my pain", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "cancel kar do", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "cancel", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "quit", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "stop", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "thank you for contacting us", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "hi hi hi book karo", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "tata motors ke paas hospital", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "previous appointment dikhao", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "main menu se doctor chuno", "step": null, "label": "none", "source": "synthetic_candidate"}
+{"text": "yes", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "yes", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "ok", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "ok", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "haan", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "haan", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "ji", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "ji", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "no", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "no", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "nahi", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "nahi", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "okay", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "okay", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "Yes", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "Yes", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
+{"text": "No", "step": "choosing_location", "label": "none", "source": "synthetic_candidate"}
+{"text": "No", "step": "awaiting_patient_details", "label": "none", "source": "synthetic_candidate"}
