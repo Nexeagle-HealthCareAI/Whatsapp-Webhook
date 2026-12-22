@@ -42,7 +42,7 @@ CMS Web page  ->  CMS API  ->  bot: GET /internal/obs/summary  ->  SELECT aggreg
 
 - New controller `BotObservabilityController`, `GET /api/v1/bot-observability/summary?env=dev|prod&hours=24`.
 - Permission `BotObservability.View` (new row in the CMS permission seed, given to the admin role only at first).
-- Calls the bot with a 5 s timeout, no retry; the bot's URL and token per environment come from CMS API configuration (secrets, never to the browser). CMS dev calls bot dev, CMS prod calls bot prod; `env` is not a free choice for a user who lacks access to it.
+- Calls the bot locally on the same VM (section 9) with a 5 s timeout, no retry; the bot's URL and token per environment come from CMS API configuration (secrets, never to the browser). CMS dev calls bot dev, CMS prod calls bot prod; `env` is not a free choice for a user who lacks access to it.
 - Failure: bot unreachable, 401 or timeout becomes a clear `bot_unreachable` answer, not a 500.
 
 ## 5. CMS Web
@@ -63,11 +63,34 @@ CMS Web page  ->  CMS API  ->  bot: GET /internal/obs/summary  ->  SELECT aggreg
 2. CMS API: controller, permission seed in the CMS database repo, tests.
 3. CMS Web: page, service, empty and error states, tests.
 
-## 8. Open questions
+## 8. Decisions taken
 
-| # | Question | Suggestion |
+| # | Question | Decision |
 |---|---|---|
-| 1 | How does the CMS API reach the bot's port on each VM (internal address, or the public host)? Dev bot and CMS API dev share a VM; prod bot is on the app VM. | Use the internal address and keep the endpoint off the public proxy. Needs the infra owner to confirm. |
-| 2 | One shared `OBS_INTERNAL_TOKEN` or a separate one per environment? | Separate per environment. |
+| 1 | How does the CMS API reach the bot? | Locally, on the same VM. See section 9. |
+| 2 | One shared `OBS_INTERNAL_TOKEN` or one per environment? | One per environment. |
 | 3 | Who gets `BotObservability.View`? | Admin role only. |
-| 4 | Is 1 h to 7 d enough, or is a custom date range needed? | Fixed windows in v1. |
+| 4 | Fixed windows or a custom date range? | Fixed windows (1 h to 7 d) in v1. |
+
+## 9. Network path
+
+**Facts (from the deploy files, not assumed):**
+
+- Dev: bot and CMS API both run on the dev VM. Prod: both run on the prod app VM.
+- The bot's FastAPI container listens on `127.0.0.1:8001` only.
+- The CMS API container runs with `--network host` on both VMs, so `http://127.0.0.1:8001` from the CMS API reaches the bot. No Docker network or `host.docker.internal` is needed.
+- The shared Caddy on each VM proxies **every path** of the bot's public host (`whatsapp-dev-api` / `whatsapp-prod-api`) to `127.0.0.1:8001`. A new `/internal/obs/summary` would therefore be reachable from the internet unless Caddy blocks it. The bot has no other route under `/internal/`, so blocking that prefix breaks nothing (its routes are `/webhook`, `/events/token-called`, `/c`, `/d`, `/rx`, `/rxv`, `/doc`, `/h`, `/start`, `/health`).
+
+**Decision:**
+
+- The CMS API calls the bot at `http://127.0.0.1:8001/internal/obs/summary`. The base URL and token are CMS API configuration per environment.
+- Caddy on each VM blocks `/internal/*` on the bot's public host. This is done by the infra owner; the Caddy config is not in this repo.
+- **Order matters:** the Caddy block goes live **before** the bot endpoint is deployed. The endpoint's own safety net stays: no `OBS_INTERNAL_TOKEN` set means 404.
+
+**Acceptance checks (part of slice 1):**
+
+1. From outside, `GET https://whatsapp-<env>-api.nexeagle.com/internal/obs/summary` answers 403 or 404.
+2. From the VM, `GET http://127.0.0.1:8001/internal/obs/summary` without a token answers 401, and with the right token answers 200.
+3. The existing routes still answer as before (`/health`, `/webhook` verification).
+
+**Residual risks:** the token is the only protection on the local path (a process on the same VM could call it); keep it per environment and rotate it if it leaks. A Caddy reload mistake could affect the other subdomains served by the same Caddy, so the infra owner should test the config before reloading.
