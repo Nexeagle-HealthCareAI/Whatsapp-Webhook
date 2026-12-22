@@ -140,3 +140,16 @@
 {"text": "ok", "step": null, "label": "none"}
 {"text": "ji", "step": "choosing_location", "label": "none"}
 {"text": "ji", "step": null, "label": "none"}
+{"text": "How are you doing", "step": null, "label": "none"}
+{"text": "how are you doing", "step": null, "label": "none"}
+{"text": "hello how are you doing", "step": null, "label": "none"}
+{"text": "Kaise ho", "step": null, "label": "none"}
+{"text": "Welcome", "step": null, "label": "none"}
+{"text": "Welcome team", "step": null, "label": "none"}
+{"text": "Good", "step": null, "label": "none"}
+{"text": "Emergency", "step": null, "label": "none"}
+{"text": "Stop", "step": null, "label": "none"}
+{"text": "Wrong number", "step": null, "label": "none"}
+{"text": "namaste, mujhe doctor dikhao", "step": null, "label": "none"}
+{"text": "Hi", "step": "confirming", "label": "greeting"}
+{"text": "Thank you for contacting us", "step": null, "label": "none"}
