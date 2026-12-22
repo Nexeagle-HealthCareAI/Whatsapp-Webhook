@@ -1,0 +1,132 @@
+{"text": "9876543210", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "mera number 9876543210 hai", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "+91 98765 43210", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "+919876543210", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "098765 43210", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "98765-43210", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "call me on 9876543210 please", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "मेरा नंबर ९८७६५४३२१० है", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "আমার নম্বর ৯৮৭৬৫৪৩২১০", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "number 98765 43210 pe call karo", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "whatsapp 9123456789", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "phone: 8800112233", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "contact 7001234567 ya 9001234567", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "91234 56789 bhi hai", "label": "dirty", "category": "phone", "source": "synthetic"}
+{"text": "1234 5678 9012", "label": "dirty", "category": "aadhaar", "source": "synthetic"}
+{"text": "mera aadhaar 123456789012", "label": "dirty", "category": "aadhaar", "source": "synthetic"}
+{"text": "aadhaar number 1234-5678-9012", "label": "dirty", "category": "aadhaar", "source": "synthetic"}
+{"text": "आधार १२३४ ५६७८ ९०१२", "label": "dirty", "category": "aadhaar", "source": "synthetic"}
+{"text": "aadhar no 2345 6789 0123 hai", "label": "dirty", "category": "aadhaar", "source": "synthetic"}
+{"text": "91-1234-5678-9012", "label": "dirty", "category": "abha", "source": "synthetic"}
+{"text": "abha number 91 1234 5678 9012", "label": "dirty", "category": "abha", "source": "synthetic"}
+{"text": "my abha is rahul123@abdm", "label": "dirty", "category": "abha", "source": "synthetic"}
+{"text": "priya.k@sbx", "label": "dirty", "category": "abha", "source": "synthetic"}
+{"text": "abha address sunita@abdm hai", "label": "dirty", "category": "abha", "source": "synthetic"}
+{"text": "a.b@gmail.com", "label": "dirty", "category": "email", "source": "synthetic"}
+{"text": "mail me at rahul@yahoo.co.in", "label": "dirty", "category": "email", "source": "synthetic"}
+{"text": "email: priya_sharma@outlook.com", "label": "dirty", "category": "email", "source": "synthetic"}
+{"text": "mera email sunita99@gmail.com hai", "label": "dirty", "category": "email", "source": "synthetic"}
+{"text": "mera naam Rahul hai", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "mera naam Rahul Kumar", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "my name is Priya", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "my name is Priya Sharma and I have fever", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "naam: Sunita", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "name: Amit Verma", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "I am Rahul", "label": "dirty", "category": "name", "source": "synthetic", "mask": false}
+{"text": "I'm Priya", "label": "dirty", "category": "name", "source": "synthetic", "mask": false}
+{"text": "This is Sunita", "label": "dirty", "category": "name", "source": "synthetic", "mask": false}
+{"text": "s/o Ramesh", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "d/o Mohan Lal", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "w/o Suresh", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "pita ka naam Ramesh Kumar", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "patient ka naam Sunita devi", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "mera nam Aquib", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "amar naam Rahul", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "amar naam Priya Das", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "मेरा नाम राहुल है", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "मेरा नाम प्रिया शर्मा", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "আমার নাম রাহুল", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "আমার নাম প্রিয়া দাস", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "main Rahul hoon mujhe bukhar hai", "label": "dirty", "category": "name", "source": "synthetic", "mask": false}
+{"text": "naam Rahul", "label": "dirty", "category": "name", "source": "synthetic", "mask": false}
+{"text": "mere naam Anita hai", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "Aquib, 25, Male", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "Priya 30 F", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "Sunita, 45, female", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "Rahul 8 saal ladka", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "Anita 12 girl", "label": "dirty", "category": "name", "source": "synthetic"}
+{"text": "12/03/1990", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "dob 12-03-1990", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "DOB: 01.01.85", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "born 1990", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "date of birth 5/6/2001", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "janm 1985", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "जन्म 1990", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "patient ki DOB 12/03/1990 hai", "label": "dirty", "category": "dob", "source": "synthetic"}
+{"text": "house no 12", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "house no. 12 gali 3", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "flat 4B", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "flat no 302 sector 5", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "ward 7", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "ward no 7 Purnea", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "plot 15", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "room 204", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "h.no 45", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "near railway station", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "near Shiv mandir", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "gali no 5", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "mohalla Rahmat nagar", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "Rahmat nagar colony", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "gali number 4 ke paas", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "mera ghar near Gandhi chowk hai", "label": "dirty", "category": "address", "source": "synthetic"}
+{"text": "hello", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Hi", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "sir dard hai", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "pet main dard", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "bukhar hai 3 din se", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Purnea", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Kishanganj", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Purnea ke cardiologist", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Dr. Ashok Sharma ke saath appointment", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Dr Nizami hai kya", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "dusre doctor ka naam Nizami", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Thik hai dusre doctor ka naam Nizami", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "doctor ka naam Dr Aquib hai", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "name of the hospital", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "hospital ka naam batao", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "10 baje, 15 din, 20 saal", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "kal subah 10 baje", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "3 din se bukhar", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "i am sick", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "i am having fever", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "I am looking for a cardiologist", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "main bimar hu", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "near me doctor", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "nearby hospital", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "book appointment", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "cancel my appointment", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "thanks", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "good morning", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "ghutne main dard", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "mujhe chest pain hai", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "I need an orthopedic", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "kal ka slot", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "today", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "tomorrow morning", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "gynaecologist dikhao", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Dr Avinash", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "star hospital main appointment", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "back pain", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "headache and fever", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "मुझे बुखार है", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "पेट में दर्द", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "डॉक्टर का नाम निज़ामी", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "আমার জ্বর হয়েছে", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "ডাক্তার দেখাতে চাই", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "Kolkata mein skin doctor", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "fees kitni hai", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "2 baje ke baad", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "15 din se khansi hai", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "ward ke andar doctor", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "my fever is 101", "label": "clean", "category": "none", "source": "synthetic"}
+{"text": "room mein AC hai kya", "label": "clean", "category": "none", "source": "synthetic"}
