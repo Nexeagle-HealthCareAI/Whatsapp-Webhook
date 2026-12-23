@@ -9,7 +9,8 @@ import asyncio
 import os
 import sys
 import types
-from datetime import date, timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from unittest.mock import AsyncMock, patch
 
 import httpx
@@ -151,10 +152,19 @@ class _RecordingDb:
         self.rescheduled_locally.append((hms_appointment_id, new_date))
 
 
+def _clinic_today():
+    """Today's date where the clinics are (settings.clinic_timezone), the same date the app uses via
+    conversation._clinic_now(). NOT date.today(): CI runs on UTC, which is a calendar day behind IST
+    from 00:00 to 05:30 IST, so "yesterday" computed from the machine's date fell outside the app's
+    1-day grace window and the test failed every night in that stretch."""
+    from app.config import settings
+    return datetime.now(ZoneInfo(settings.clinic_timezone)).date()
+
+
 # Dynamic, not hardcoded -- a fixed past date would eventually fall outside
 # _is_appointment_stale's 1-day grace window as real calendar time moves past it.
-_TOMORROW = (date.today() + timedelta(days=1)).isoformat()
-_DAY_AFTER = (date.today() + timedelta(days=2)).isoformat()
+_TOMORROW = (_clinic_today() + timedelta(days=1)).isoformat()
+_DAY_AFTER = (_clinic_today() + timedelta(days=2)).isoformat()
 _LIVE_APPT = AppointmentDetail(appointmentId="appt-1", doctorName="Dr. A", apptDate=_TOMORROW, statusCode="FUTURE")
 _LIVE_APPT_2 = AppointmentDetail(appointmentId="appt-2", doctorName="Dr. B", apptDate=_DAY_AFTER, statusCode="FUTURE")
 
@@ -295,7 +305,7 @@ def test_appointment_more_than_a_day_past_its_date_is_excluded_even_if_status_is
     # 1HMS's statusCode is the primary live/cancellable signal, but if it's ever stale (not
     # flipped to COMPLETED even though the date has clearly passed), this date-level check is
     # the defensive backstop -- a 1-day grace period, not hours, since apptDate is date-only.
-    long_past = (date.today() - timedelta(days=5)).isoformat()
+    long_past = (_clinic_today() - timedelta(days=5)).isoformat()
     db_mock = _RecordingDb(booked_appointments=[{"id": "row1", "hms_appointment_id": "appt-1", "preferred_date": long_past}])
     wa_mock = _RecordingWhatsApp()
     context = {"lang": "en"}
@@ -318,7 +328,7 @@ def test_appointment_more_than_a_day_past_its_date_is_excluded_even_if_status_is
 
 def test_appointment_from_yesterday_is_still_within_the_grace_window():
     print("\n--- Yesterday's appointment is still offered -- the grace period isn't same-day only ---")
-    yesterday = (date.today() - timedelta(days=1)).isoformat()
+    yesterday = (_clinic_today() - timedelta(days=1)).isoformat()
     db_mock = _RecordingDb(booked_appointments=[{"id": "row1", "hms_appointment_id": "appt-1", "preferred_date": yesterday}])
     wa_mock = _RecordingWhatsApp()
     context = {"lang": "en"}
