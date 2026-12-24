@@ -138,8 +138,9 @@ class Settings(BaseSettings):
     # (app/llm/breaker_shared.py), so one process seeing a 429 makes all of them back off. Off = every
     # process keeps its own breakers, as before. Only has an effect while llm_gateway_mode is shadow or on.
     llm_breaker_shared: bool = False
-    # Token for GET /internal/obs/summary (CMS dashboard). Unset = the endpoint answers 404, i.e. off.
-    obs_internal_token: str = ""
+    # Read an override of the gateway config (task chains, timeouts, budgets, breaker numbers, concurrency caps)
+    # from the Redis key llm:gateway:config every 30 s (app/llm/config_override.py). Off = the file config only.
+    llm_config_override: bool = False
 
     # Outbound WhatsApp send pacing (app/messengers/outbound_queue.py, sender.py). Meta's
     # own Cloud API throughput ceiling is commonly cited around 80 messages/sec per business

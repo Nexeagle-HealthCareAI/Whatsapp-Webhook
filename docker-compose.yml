@@ -39,8 +39,7 @@ services:
       LLM_GATEWAY_MODE: "${LLM_GATEWAY_MODE:-off}"
       LLM_CALL_LOG: "${LLM_CALL_LOG:-0}"
       LLM_BREAKER_SHARED: "${LLM_BREAKER_SHARED:-0}"
-      # CMS dashboard endpoint (app/front_door/obs.py). Empty = the endpoint is off (404).
-      OBS_INTERNAL_TOKEN: "${OBS_INTERNAL_TOKEN:-}"
+      LLM_CONFIG_OVERRIDE: "${LLM_CONFIG_OVERRIDE:-0}"
       # Only this service serves GET /c/{hospital_code} (worker.py never mounts the FastAPI
       # app) -- optional, see app/config.py for why an unset value degrades gracefully.
       WHATSAPP_DISPLAY_NUMBER: "${WHATSAPP_DISPLAY_NUMBER:-}"
@@ -95,6 +94,7 @@ services:
       LLM_GATEWAY_MODE: "${LLM_GATEWAY_MODE:-off}"
       LLM_CALL_LOG: "${LLM_CALL_LOG:-0}"
       LLM_BREAKER_SHARED: "${LLM_BREAKER_SHARED:-0}"
+      LLM_CONFIG_OVERRIDE: "${LLM_CONFIG_OVERRIDE:-0}"
       # The patient-details WhatsApp Flow -- only read here (_send_patient_details_flow,
       # app/conversation/__init__.py), which only ever runs inside this container. Default
       # matches app/config.py's own default -- an unset/empty value here would otherwise
