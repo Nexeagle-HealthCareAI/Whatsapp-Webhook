@@ -203,7 +203,14 @@ jobs:
             } > "$ENVFILE"
             chmod 600 "$ENVFILE"
 
-            docker compose up -d --build
+            # If the first `up` fails (for example a half-recreated container from an overlapping run:
+            # "container name ... is already in use"), clear this project's own containers and try once more.
+            # Only the failure path stops anything; a normal deploy is unchanged.
+            if ! docker compose up -d --build; then
+              echo "docker compose up failed; removing this project's containers and retrying once" >&2
+              docker compose down --remove-orphans || true
+              docker compose up -d --build
+            fi
             docker compose ps
 
             sleep 3
