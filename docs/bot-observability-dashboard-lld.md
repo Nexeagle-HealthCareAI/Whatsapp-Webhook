@@ -54,7 +54,7 @@ CMS Web page  ->  CMS API: GET /api/v1/bot-observability/summary?hours=  ->  SEL
 
 ## 7. Build plan (each slice is its own dev PR, prod in one batch)
 
-1. Bot: endpoint `/internal/obs/summary` (bot PR #20, merged, off; see section 2).
+1. Bot: endpoint `/internal/obs/summary` (bot PR #20). Removed again on 24 Dec 2026: the CMS reads the table directly, so the endpoint, its token and its helper were dead code.
 2. CMS database: `schema/56_CMSDatabase_Bot_Observability_Permission.sql` and its rollback.
 3. CMS API: store, service, controller, tests.
 4. CMS Web: page, service, empty and error states, tests.
