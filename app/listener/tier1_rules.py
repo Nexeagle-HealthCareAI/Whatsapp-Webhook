@@ -2,7 +2,7 @@
 Tier 1 rules: answer a handful of very short, very common messages without calling an LLM.
 
     match("Hello!!")             -> Tier1Match(rule="greeting", intent="greeting")
-    match("thank you ji")        -> Tier1Match(rule="thanks", intent="out_of_scope")
+    match("thank you ji")        -> Tier1Match(rule="thanks", intent="greeting")   # thanks counts as a greeting
     match("yes", step="confirming") -> Tier1Match(rule="yes", ...)
     match("hi I need a cardiologist") -> None      # more than a greeting: the LLM decides
 
@@ -57,7 +57,7 @@ RULES: tuple[Rule, ...] = (
         r"good (?:morning|afternoon|evening|night)|gm|"
         r"नमस्ते|नमस्कार|हेलो|हैलो|हाय|হ্যালো|নমস্কার"
     )),
-    Rule("thanks", "out_of_scope", _rx(
+    Rule("thanks", "greeting", _rx(
         r"thanks?|thanks a lot|thank you(?: so much| very much)?|thankyou|thank u|thanku|thx|tnx|ty|"
         r"shukriya|shukria|dhanyavad|dhanyawad|dhanyavaad|"
         r"धन्यवाद|शुक्रिया|ধন্যবাদ"
