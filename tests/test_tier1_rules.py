@@ -73,7 +73,7 @@ check(rule("hello", "choosing_location") == "greeting", "greeting has no step li
 check(t1.match("hello").intent == "greeting", "greeting maps to the greeting intent")
 check(t1.match("back").intent == "navigate_back", "back maps to navigate_back")
 check(t1.match("cancel my appointment").intent == "cancel_appointment", "cancel maps to cancel_appointment")
-check(t1.match("thanks").intent == "out_of_scope", "thanks maps to out_of_scope")
+check(t1.match("thanks").intent == "greeting", "thanks maps to greeting (WHATSAPP-6 decision)")
 
 # --- every rule's intent exists in the bot's intent registry ---------------------------------
 try:
