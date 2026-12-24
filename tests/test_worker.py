@@ -107,14 +107,16 @@ def run(coro):
 class _RecordingDb:
     def __init__(self):
         self.processed_ids: list[str] = []
+        self.trails: dict = {}
         self._already_processed: set[str] = set()
         self._states: dict = {}
 
     async def is_message_processed(self, message_id):
         return message_id in self._already_processed
 
-    async def mark_message_processed(self, message_id):
+    async def mark_message_processed(self, message_id, **trail):
         self.processed_ids.append(message_id)
+        self.trails[message_id] = trail
 
     async def get_conversation_state(self, phone):
         return self._states.get(phone)
@@ -160,6 +162,8 @@ def test_success_on_first_attempt_marks_processed_no_retry_no_notice():
     check(handle_message_mock.await_count == 1, f"handle_message called exactly once, got {handle_message_mock.await_count}")
     check(db_mock.processed_ids == ["msg-1"], "message marked processed")
     check(wa_mock.texts == [], "no failure notice sent")
+    check(db_mock.trails.get("msg-1", {}).get("input_type") == "text" and set(db_mock.trails["msg-1"]) == {"sent_at", "received_at", "input_type"},
+          "the timing trail (sent_at, received_at, input_type) is handed to mark_message_processed")
     check(
         raw_job not in _mock_redis_instance.lists.get(worker.PROCESSING_KEY, []),
         "Peer-review P0: the job is removed from PROCESSING_KEY once handled, not left stranded",

@@ -118,6 +118,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only one prod deploy runs at a time. Without this, two merges to main a few seconds apart start two
+# `docker compose up` runs on the same VM; on 22 Dec the same thing took the dev bot down for hours
+# (deploy.yml has had this group since then). cancel-in-progress is false on purpose: a deploy that is
+# half done must never be cut off; the second one waits for the first.
+concurrency:
+  group: deploy-prod-vm
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -268,7 +276,14 @@ jobs:
             } > "$ENVFILE"
             chmod 600 "$ENVFILE"
 
-            docker compose up -d --build
+            # If the first `up` fails (for example a half-recreated container from an overlapping run:
+            # "container name ... is already in use"), clear this project's own containers and try once more.
+            # Only the failure path stops anything; a normal deploy is unchanged.
+            if ! docker compose up -d --build; then
+              echo "docker compose up failed; removing this project's containers and retrying once" >&2
+              docker compose down --remove-orphans || true
+              docker compose up -d --build
+            fi
             docker compose ps
 
             sleep 3

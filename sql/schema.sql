@@ -31,6 +31,27 @@ BEGIN
 END
 GO
 
+-- Timing trail for each inbound message (no message text, no phone number). processed_at is when the bot
+-- FINISHED the message; these three say when the patient sent it (Meta's own timestamp), when our webhook
+-- received it, and what kind of message it was. Together they show a delayed reply (Meta retried late, a
+-- queue backlog, or a slow turn) without guessing. Old rows keep NULL. Added 24 Dec 2026 after the
+-- 22 Dec delayed-reply incident, where none of this was recorded.
+IF COL_LENGTH('dbo.processed_messages', 'sent_at') IS NULL
+BEGIN
+    ALTER TABLE dbo.processed_messages ADD sent_at DATETIME2 NULL;
+END
+GO
+IF COL_LENGTH('dbo.processed_messages', 'received_at') IS NULL
+BEGIN
+    ALTER TABLE dbo.processed_messages ADD received_at DATETIME2 NULL;
+END
+GO
+IF COL_LENGTH('dbo.processed_messages', 'input_type') IS NULL
+BEGIN
+    ALTER TABLE dbo.processed_messages ADD input_type NVARCHAR(30) NULL;
+END
+GO
+
 -- Local mirror of what this bot has asked easyHMSAPI's public API to book. Needed because
 -- the public API has no phone-based lookup for guest bookings, so idempotency (don't
 -- double-submit the same request on retry) has to be checked here, not against the HMS DB.
