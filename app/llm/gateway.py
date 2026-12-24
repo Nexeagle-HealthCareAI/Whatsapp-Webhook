@@ -27,6 +27,7 @@ from app.llm import trace as trace_mod
 from app.llm import trace_store
 from app.llm.breaker import CircuitBreaker
 from app.llm.breaker_shared import SharedBreakerState
+from app.llm.config_override import ConfigOverrideWatcher
 from app.llm.budget import MIN_ATTEMPT_MS, TurnBudget
 from app.llm.gateway_config import GatewayConfig, default_config, validate
 from app.llm.limiter import ConcurrencyLimiter
@@ -65,6 +66,7 @@ class LLMGateway:
         providers: dict | None = None,
         clock: Callable[[], float] = time.monotonic,
         shared_redis=None,
+        override_redis=None,
     ):
         self.config = config or default_config()
         validate(self.config)
@@ -85,6 +87,23 @@ class LLMGateway:
         }
         self.limiters = {name: ConcurrencyLimiter(c.max_concurrency) for name, c in self.config.providers.items()}
         self.stats: Counter = Counter()
+        # Redis override of the config (config_override.py). Only when a Redis client is passed in;
+        # None = the file config only, exactly as before.
+        self._base_config = self.config
+        self._override = ConfigOverrideWatcher(override_redis, self, self._base_config) if override_redis is not None else None
+
+    def apply_config(self, cfg: GatewayConfig) -> None:
+        """Swap in a new (already validated) config of the same providers: tasks, budgets, breaker numbers
+        and concurrency caps change; breaker state and in-flight counts are kept. In-flight calls finish
+        on the config they started with."""
+        validate(cfg)
+        b = cfg.breaker
+        for name, br in self.breakers.items():
+            br.window_s, br.min_calls, br.failure_rate = b.window_s, b.min_calls, b.failure_rate
+            br.base_open_s, br.max_open_s = b.open_s, b.max_open_s
+        for name, lim in self.limiters.items():
+            lim.max = cfg.providers[name].max_concurrency
+        self.config = cfg
 
     def label(self, role: str) -> str:
         return self.config.providers[role].name
@@ -92,6 +111,8 @@ class LLMGateway:
     async def call(self, client: httpx.AsyncClient, request: LLMRequest, turn: TurnBudget | None = None) -> LLMResult:
         if self._shared is not None:
             self._shared.start()        # first call starts the Redis refresh loop; later calls do nothing
+        if self._override is not None:
+            self._override.start()
         task = self.config.tasks[request.task]
         turn = turn or budget_mod.current_turn()
         call_budget = TurnBudget(task.task_budget_ms, self._clock)
@@ -212,9 +233,19 @@ def _shared_redis_if_configured():
     return get_redis()
 
 
+def _override_redis_if_configured():
+    """The Redis client for the config override when settings.llm_config_override is true, else None."""
+    from app.config import settings
+    if not getattr(settings, "llm_config_override", False):
+        return None
+    from app.messengers.redis_client import get_redis
+    logger.info("llm gateway config: reading the Redis override (key llm:gateway:config) every 30 s")
+    return get_redis()
+
+
 def get_gateway() -> LLMGateway:
     global _gateway
     if _gateway is None:
-        _gateway = LLMGateway(shared_redis=_shared_redis_if_configured())
+        _gateway = LLMGateway(shared_redis=_shared_redis_if_configured(), override_redis=_override_redis_if_configured())
         trace_store.enable_if_configured()
     return _gateway

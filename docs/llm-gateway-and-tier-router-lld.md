@@ -154,6 +154,16 @@ class ErrorKind(Enum):
 ```
 - Existing `PRIMARY_NLU` / `FALLBACK_NLU` map one-to-one into `providers`, so the current keys, endpoints and the `auth_header` / `extra_body` mechanism are reused, not replaced.
 - Source of truth: file in the repo (default) with an optional Redis override reloaded every 30 s. That is what an admin screen would write to. The file value is the safe fallback if Redis is empty or invalid (validate on load; reject and keep the last good config).
+
+**Built (24 Dec 2026, `app/llm/config_override.py`, switch `LLM_CONFIG_OVERRIDE`, default off).** One JSON document in the Redis key `llm:gateway:config`, read by every worker every 30 s. Overridable: `tasks.<task>.chain / attempt_timeout_ms / task_budget_ms`, `breaker.*`, `turn_budget_ms`, `providers.<role>.max_concurrency`. Not overridable: endpoints, models, keys, headers (a Redis write must not be able to redirect traffic or keys). An invalid document is rejected whole and the last good config stays; Redis unreadable keeps the last good config; deleting the key returns to the file default. Operating it (dev VM, `<redis-password>` is the stack's Redis password):
+
+```
+redis-cli -a <redis-password> SET llm:gateway:config '{"tasks":{"classify":{"chain":["fallback"]}}}'   # applies within 30 s
+redis-cli -a <redis-password> GET llm:gateway:config                                                     # what is set
+redis-cli -a <redis-password> DEL llm:gateway:config                                                     # back to the file default
+```
+
+Provider roles are `primary` and `fallback`. Breaker state and in-flight calls are kept when the config changes.
 - All numbers above are starting guesses. Slice 1 measures real p50/p95 per provider before they are fixed.
 
 ### 4.3 Call algorithm
