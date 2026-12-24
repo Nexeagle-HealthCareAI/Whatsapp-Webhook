@@ -166,10 +166,67 @@ def test_last_task_per_phone_is_cleaned_up_after_completion():
     check(remaining == {}, f"a completed send's entry must be pruned, not leaked forever, got {remaining!r}")
 
 
+class _FailClient:
+    """post() answers with a fixed status and body, or raises a transport error."""
+
+    def __init__(self, status=None, text="", raises=None):
+        self.status, self.text, self.raises = status, text, raises
+
+    async def post(self, url, headers=None, json=None):
+        if self.raises:
+            raise self.raises
+        r = FakeResponse()
+        r.status_code, r.text = self.status, self.text
+        return r
+
+
+def _dead(redis):
+    return [json.loads(x) for x in redis.lists.get("whatsapp:outbox:dead", [])]
+
+
+def test_permanent_failure_is_dead_lettered_with_metas_reason():
+    redis = FakeRedis()
+    body = json.dumps({"error": {"message": "(#131047) Re-engagement message", "code": 131047, "error_subcode": 2494073}})
+    asyncio.run(sender._attempt_send(_FailClient(400, body), redis, _job("919999999999", "hi")))
+    dead = _dead(redis)
+    check(len(dead) == 1, "a 4xx goes straight to the dead-letter list")
+    f = dead[0].get("failure", {})
+    check(f.get("status") == 400 and f.get("code") == 131047 and f.get("subcode") == 2494073 and "Re-engagement" in f.get("reason", ""),
+          "the dead item says why: HTTP status, Meta error code, subcode and message")
+    check("at" in f and dead[0]["payload"]["text"]["body"] == "hi", "it also has a time, and the payload is kept so the message can be seen")
+
+
+def test_non_json_error_body_is_kept_short():
+    redis = FakeRedis()
+    asyncio.run(sender._attempt_send(_FailClient(404, "x" * 5000), redis, _job("919999999999", "hi")))
+    f = _dead(redis)[0]["failure"]
+    check(f["status"] == 404 and len(f["reason"]) == 200 and "code" not in f, "a body that is not Meta's JSON is cut to 200 characters")
+
+
+def test_last_retry_carries_the_reason_into_the_dead_item():
+    redis = FakeRedis()
+    last = json.dumps({"payload": {"to": "919999999999", "text": {"body": "hi"}}, "attempt": sender.settings.whatsapp_send_max_attempts - 1})
+    asyncio.run(sender._attempt_send(_FailClient(503, "unavailable"), redis, last))
+    f = _dead(redis)[0]["failure"]
+    check(f["status"] == 503 and f["reason"] == "unavailable", "a job that ran out of retries on a 503 records the 503")
+    asyncio.run(sender._attempt_send(_FailClient(raises=sender.httpx.ConnectError("boom")), redis, last))
+    check(_dead(redis)[0]["failure"]["reason"] == "transport error: ConnectError", "a transport error is recorded by its type, not its text")
+
+
+def test_a_retry_that_is_not_the_last_is_not_dead_lettered():
+    redis = FakeRedis()
+    asyncio.run(sender._attempt_send(_FailClient(503, "unavailable"), redis, _job("919999999999", "hi")))
+    check(_dead(redis) == [], "attempt 1 failing with a 503 is retried, not dead-lettered")
+
+
 if __name__ == "__main__":
     test_same_recipient_jobs_are_sent_in_enqueue_order_despite_jitter()
     test_different_recipients_stay_concurrent()
     test_last_task_per_phone_is_cleaned_up_after_completion()
+    test_permanent_failure_is_dead_lettered_with_metas_reason()
+    test_non_json_error_body_is_kept_short()
+    test_last_retry_carries_the_reason_into_the_dead_item()
+    test_a_retry_that_is_not_the_last_is_not_dead_lettered()
 
     print("\n" + "=" * 50)
     if failures:
