@@ -275,3 +275,23 @@ BEGIN
     CREATE INDEX IX_llm_call_log_created ON dbo.llm_call_log(created_at DESC);
 END
 GO
+
+-- Read-only view for people: the timing trail of each inbound message in Indian time (IST, +5:30) with the gaps in
+-- seconds. The tables keep UTC (like processed_at and the call log) so gaps are never off by 5:30; only this view
+-- converts. meta_to_us_s = Meta's send time to our webhook (Meta retrying late shows up here), us_to_done_s = our
+-- webhook to the bot finishing (a backlog or a slow turn shows up here). message_ref is the last 8 characters of the
+-- WhatsApp message id: quote that, not message_id, because the full id carries the sender's number in encoded form.
+-- Rows from before 24 Dec 2026 have no trail and show NULL.
+CREATE OR ALTER VIEW dbo.v_message_timing AS
+SELECT
+    RIGHT(message_id, 8)                                                                  AS message_ref,
+    input_type,
+    CAST(sent_at      AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS DATETIME2(0)) AS sent_at_ist,
+    CAST(received_at  AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS DATETIME2(0)) AS received_at_ist,
+    CAST(processed_at AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS DATETIME2(0)) AS processed_at_ist,
+    DATEDIFF(second, sent_at, received_at)                                                AS meta_to_us_s,
+    DATEDIFF(second, received_at, processed_at)                                           AS us_to_done_s,
+    DATEDIFF(second, sent_at, processed_at)                                               AS sent_to_done_s,
+    message_id
+FROM dbo.processed_messages;
+GO
