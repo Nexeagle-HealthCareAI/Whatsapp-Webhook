@@ -31,6 +31,27 @@ BEGIN
 END
 GO
 
+-- Timing trail for each inbound message (no message text, no phone number). processed_at is when the bot
+-- FINISHED the message; these three say when the patient sent it (Meta's own timestamp), when our webhook
+-- received it, and what kind of message it was. Together they show a delayed reply (Meta retried late, a
+-- queue backlog, or a slow turn) without guessing. Old rows keep NULL. Added 24 Dec 2026 after the
+-- 22 Dec delayed-reply incident, where none of this was recorded.
+IF COL_LENGTH('dbo.processed_messages', 'sent_at') IS NULL
+BEGIN
+    ALTER TABLE dbo.processed_messages ADD sent_at DATETIME2 NULL;
+END
+GO
+IF COL_LENGTH('dbo.processed_messages', 'received_at') IS NULL
+BEGIN
+    ALTER TABLE dbo.processed_messages ADD received_at DATETIME2 NULL;
+END
+GO
+IF COL_LENGTH('dbo.processed_messages', 'input_type') IS NULL
+BEGIN
+    ALTER TABLE dbo.processed_messages ADD input_type NVARCHAR(30) NULL;
+END
+GO
+
 -- Local mirror of what this bot has asked easyHMSAPI's public API to book. Needed because
 -- the public API has no phone-based lookup for guest bookings, so idempotency (don't
 -- double-submit the same request on retry) has to be checked here, not against the HMS DB.
@@ -232,4 +253,45 @@ BEGIN
 END
 GO
 
+-- One row per LLM gateway call (app/llm/trace_store.py), written only when LLM_CALL_LOG=1.
+-- Holds timings, providers and error kinds, never message text or phone numbers, so it can be kept
+-- and queried freely. `origin` is the gateway mode at the time: 'shadow' (runs beside the live path)
+-- or 'on'. Grows with traffic: purge with
+--   DELETE FROM dbo.llm_call_log WHERE created_at < DATEADD(day, -90, SYSUTCDATETIME());
+IF OBJECT_ID('dbo.llm_call_log') IS NULL
+BEGIN
+    CREATE TABLE dbo.llm_call_log (
+        id BIGINT IDENTITY(1,1) PRIMARY KEY,
+        created_at DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
+        origin NVARCHAR(10) NOT NULL,
+        task NVARCHAR(30) NOT NULL,
+        ok BIT NOT NULL,
+        provider NVARCHAR(50) NULL,
+        model NVARCHAR(100) NULL,
+        fell_back BIT NOT NULL,
+        total_ms INT NOT NULL,
+        attempts_json NVARCHAR(MAX) NOT NULL
+    );
+    CREATE INDEX IX_llm_call_log_created ON dbo.llm_call_log(created_at DESC);
+END
+GO
 
+-- Read-only view for people: the timing trail of each inbound message in Indian time (IST, +5:30) with the gaps in
+-- seconds. The tables keep UTC (like processed_at and the call log) so gaps are never off by 5:30; only this view
+-- converts. meta_to_us_s = Meta's send time to our webhook (Meta retrying late shows up here), us_to_done_s = our
+-- webhook to the bot finishing (a backlog or a slow turn shows up here). message_ref is the last 8 characters of the
+-- WhatsApp message id: quote that, not message_id, because the full id carries the sender's number in encoded form.
+-- Rows from before 24 Dec 2026 have no trail and show NULL.
+CREATE OR ALTER VIEW dbo.v_message_timing AS
+SELECT
+    RIGHT(message_id, 8)                                                                  AS message_ref,
+    input_type,
+    CAST(sent_at      AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS DATETIME2(0)) AS sent_at_ist,
+    CAST(received_at  AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS DATETIME2(0)) AS received_at_ist,
+    CAST(processed_at AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS DATETIME2(0)) AS processed_at_ist,
+    DATEDIFF(second, sent_at, received_at)                                                AS meta_to_us_s,
+    DATEDIFF(second, received_at, processed_at)                                           AS us_to_done_s,
+    DATEDIFF(second, sent_at, processed_at)                                               AS sent_to_done_s,
+    message_id
+FROM dbo.processed_messages;
+GO

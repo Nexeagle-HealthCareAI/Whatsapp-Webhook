@@ -65,6 +65,15 @@ on:
     branches: [dev]
   workflow_dispatch:
 
+# Only one dev deploy runs at a time. Two merges a few seconds apart used to start two
+# `docker compose up` runs on the same VM; the second one hit a container the first had just
+# recreated, failed, and left the bot containers stuck in "Created" (bot down). A waiting run is
+# kept and a newer waiting run replaces it, so the latest dev code is always the last deployed.
+# cancel-in-progress is false on purpose: a deploy that is half done must never be cut off.
+concurrency:
+  group: deploy-dev-vm
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -121,6 +130,11 @@ jobs:
           SQLSERVER_CONN_STRING_DEV: ${{ secrets.SQLSERVER_CONN_STRING_DEV }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
           HMS_BOT_SERVICE_KEY: ${{ secrets.HMS_BOT_SERVICE_KEY }}
+          # GitHub Actions *variables* (Settings > Secrets and variables > Actions > Variables), not secrets. Unset = off.
+          LLM_GATEWAY_MODE: ${{ vars.LLM_GATEWAY_MODE }}
+          LLM_CALL_LOG: ${{ vars.LLM_CALL_LOG }}
+          LLM_BREAKER_SHARED: ${{ vars.LLM_BREAKER_SHARED }}
+          LLM_CONFIG_OVERRIDE: ${{ vars.LLM_CONFIG_OVERRIDE }}
           HEALTH_WIKI_INTERNAL_KEY: ${{ secrets.HEALTH_WIKI_INTERNAL_KEY }}
           INTERNAL_EVENTS_TOKEN: ${{ secrets.INTERNAL_EVENTS_TOKEN }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
@@ -136,7 +150,7 @@ jobs:
           username: ${{ secrets.DEV_SSH_USER }}
           password: ${{ secrets.DEV_SSH_PASSWORD }}
           port: 22
-          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,SQLSERVER_CONN_STRING_DEV,HMS_API_KEY,HMS_BOT_SERVICE_KEY,HEALTH_WIKI_INTERNAL_KEY,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,VITA_API_URL,VITA_API_KEY,VITA_ALLOWED_PHONES
+          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,SQLSERVER_CONN_STRING_DEV,HMS_API_KEY,HMS_BOT_SERVICE_KEY,LLM_GATEWAY_MODE,LLM_CALL_LOG,LLM_BREAKER_SHARED,LLM_CONFIG_OVERRIDE,HEALTH_WIKI_INTERNAL_KEY,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,VITA_API_URL,VITA_API_KEY,VITA_ALLOWED_PHONES
           script: |
             set -e
             cd "$DEPLOY_PATH"
@@ -172,6 +186,10 @@ jobs:
               printf 'SQLSERVER_CONN_STRING=%s\n' "$SQLSERVER_CONN_STRING_DEV"
               printf 'HMS_API_KEY=%s\n' "$HMS_API_KEY"
               printf 'HMS_BOT_SERVICE_KEY=%s\n' "$HMS_BOT_SERVICE_KEY"
+              printf 'LLM_GATEWAY_MODE=%s\n' "${LLM_GATEWAY_MODE:-off}"
+              printf 'LLM_CALL_LOG=%s\n' "${LLM_CALL_LOG:-0}"
+              printf 'LLM_BREAKER_SHARED=%s\n' "${LLM_BREAKER_SHARED:-0}"
+              printf 'LLM_CONFIG_OVERRIDE=%s\n' "${LLM_CONFIG_OVERRIDE:-0}"
               printf 'HEALTH_WIKI_INTERNAL_KEY=%s\n' "$HEALTH_WIKI_INTERNAL_KEY"
               printf 'INTERNAL_EVENTS_TOKEN=%s\n' "$INTERNAL_EVENTS_TOKEN"
               printf 'SARVAM_API_KEY=%s\n' "$SARVAM_API_KEY"
@@ -185,7 +203,14 @@ jobs:
             } > "$ENVFILE"
             chmod 600 "$ENVFILE"
 
-            docker compose up -d --build
+            # If the first `up` fails (for example a half-recreated container from an overlapping run:
+            # "container name ... is already in use"), clear this project's own containers and try once more.
+            # Only the failure path stops anything; a normal deploy is unchanged.
+            if ! docker compose up -d --build; then
+              echo "docker compose up failed; removing this project's containers and retrying once" >&2
+              docker compose down --remove-orphans || true
+              docker compose up -d --build
+            fi
             docker compose ps
 
             sleep 3

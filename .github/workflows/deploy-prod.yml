@@ -118,6 +118,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only one prod deploy runs at a time. Without this, two merges to main a few seconds apart start two
+# `docker compose up` runs on the same VM; on 22 Dec the same thing took the dev bot down for hours
+# (deploy.yml has had this group since then). cancel-in-progress is false on purpose: a deploy that is
+# half done must never be cut off; the second one waits for the first.
+concurrency:
+  group: deploy-prod-vm
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -198,6 +206,15 @@ jobs:
           PROD_DB_CONNECTION: ${{ secrets.PROD_DB_CONNECTION }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
           HMS_BOT_SERVICE_KEY: ${{ secrets.HMS_BOT_SERVICE_KEY }}
+          # GitHub Actions *variables* (Settings > Secrets and variables > Actions > Variables), not secrets.
+          # Prod reads its OWN PROD_-prefixed variables, NOT the repository-wide LLM_GATEWAY_MODE / LLM_CALL_LOG
+          # that dev uses (those are set to shadow / 1), so a dev setting can never switch prod on by accident.
+          # Unset = off. PROD_LLM_BREAKER_SHARED and PROD_LLM_CONFIG_OVERRIDE switch on the shared breaker state and
+          # the Redis config override (both only matter while the gateway mode is shadow or on).
+          LLM_GATEWAY_MODE: ${{ vars.PROD_LLM_GATEWAY_MODE }}
+          LLM_CALL_LOG: ${{ vars.PROD_LLM_CALL_LOG }}
+          LLM_BREAKER_SHARED: ${{ vars.PROD_LLM_BREAKER_SHARED }}
+          LLM_CONFIG_OVERRIDE: ${{ vars.PROD_LLM_CONFIG_OVERRIDE }}
           HMS_API_BASE_URL: ${{ vars.PROD_HMS_API_BASE_URL || 'https://1hms-api.nexeagle.com' }}
           SYMPTOM_API_BASE_URL: ${{ vars.PROD_SYMPTOM_API_BASE_URL || 'http://host.docker.internal:8081' }}
           INTERNAL_EVENTS_TOKEN: ${{ secrets.INTERNAL_EVENTS_TOKEN }}
@@ -213,7 +230,7 @@ jobs:
           username: ${{ secrets.PROD_SSH_USER }}
           key_path: /tmp/deploy_key
           port: 22
-          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,PROD_DB_CONNECTION,HMS_API_KEY,HMS_BOT_SERVICE_KEY,HMS_API_BASE_URL,SYMPTOM_API_BASE_URL,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,LOCATION_API_BASE_URL
+          envs: DEPLOY_PATH,WHATSAPP_TOKEN,WHATSAPP_PHONE_NUMBER_ID,WHATSAPP_VERIFY_TOKEN,WHATSAPP_APP_SECRET,REDIS_PASSWORD,PROD_DB_CONNECTION,HMS_API_KEY,HMS_BOT_SERVICE_KEY,LLM_GATEWAY_MODE,LLM_CALL_LOG,LLM_BREAKER_SHARED,LLM_CONFIG_OVERRIDE,HMS_API_BASE_URL,SYMPTOM_API_BASE_URL,INTERNAL_EVENTS_TOKEN,SARVAM_API_KEY,WHATSAPP_DISPLAY_NUMBER,WHATSAPP_FLOW_ID,WHATSAPP_FLOW_SCREEN_ID,GROQ_API_KEY,LOCATION_API_BASE_URL
           script: |
             set -e
             cd "$DEPLOY_PATH"
@@ -248,6 +265,10 @@ jobs:
               printf 'SQLSERVER_CONN_STRING=%s\n' "$PROD_DB_CONNECTION"
               printf 'HMS_API_KEY=%s\n' "$HMS_API_KEY"
               printf 'HMS_BOT_SERVICE_KEY=%s\n' "$HMS_BOT_SERVICE_KEY"
+              printf 'LLM_GATEWAY_MODE=%s\n' "${LLM_GATEWAY_MODE:-off}"
+              printf 'LLM_CALL_LOG=%s\n' "${LLM_CALL_LOG:-0}"
+              printf 'LLM_BREAKER_SHARED=%s\n' "${LLM_BREAKER_SHARED:-0}"
+              printf 'LLM_CONFIG_OVERRIDE=%s\n' "${LLM_CONFIG_OVERRIDE:-0}"
               printf 'HMS_API_BASE_URL=%s\n' "$HMS_API_BASE_URL"
               printf 'SYMPTOM_API_BASE_URL=%s\n' "$SYMPTOM_API_BASE_URL"
               printf 'INTERNAL_EVENTS_TOKEN=%s\n' "$INTERNAL_EVENTS_TOKEN"
@@ -260,7 +281,14 @@ jobs:
             } > "$ENVFILE"
             chmod 600 "$ENVFILE"
 
-            docker compose up -d --build
+            # If the first `up` fails (for example a half-recreated container from an overlapping run:
+            # "container name ... is already in use"), clear this project's own containers and try once more.
+            # Only the failure path stops anything; a normal deploy is unchanged.
+            if ! docker compose up -d --build; then
+              echo "docker compose up failed; removing this project's containers and retrying once" >&2
+              docker compose down --remove-orphans || true
+              docker compose up -d --build
+            fi
             docker compose ps
 
             sleep 3

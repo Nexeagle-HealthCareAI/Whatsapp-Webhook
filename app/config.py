@@ -131,6 +131,16 @@ class Settings(BaseSettings):
     # and never used (costs one extra classify call per text message while on). "on" = every LLM
     # call goes through the gateway. Anything else is treated as "off".
     llm_gateway_mode: str = "off"
+    # Also save every gateway call (timings, providers, error kinds; never message text) to dbo.llm_call_log,
+    # off the message path (app/llm/trace_store.py). Only has an effect while llm_gateway_mode is shadow or on.
+    llm_call_log: bool = False
+    # Share each provider's circuit-breaker open window between worker processes through Redis
+    # (app/llm/breaker_shared.py), so one process seeing a 429 makes all of them back off. Off = every
+    # process keeps its own breakers, as before. Only has an effect while llm_gateway_mode is shadow or on.
+    llm_breaker_shared: bool = False
+    # Read an override of the gateway config (task chains, timeouts, budgets, breaker numbers, concurrency caps)
+    # from the Redis key llm:gateway:config every 30 s (app/llm/config_override.py). Off = the file config only.
+    llm_config_override: bool = False
 
     # Outbound WhatsApp send pacing (app/messengers/outbound_queue.py, sender.py). Meta's
     # own Cloud API throughput ceiling is commonly cited around 80 messages/sec per business

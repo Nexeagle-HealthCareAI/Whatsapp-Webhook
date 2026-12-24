@@ -195,6 +195,8 @@ async def receive_webhook(
             "input_type": input_type,
             "input_value": input_value,
             "received_at": time.time(),
+            # Meta's own send time (epoch seconds, as text), kept so a late delivery can be told apart later
+            "sent_at": message.get("timestamp"),
         }
         await redis.lpush(settings.booking_jobs_key, json.dumps(job))
         logger.info("Enqueued message %s from %s", message_id, mask_phone(sender))

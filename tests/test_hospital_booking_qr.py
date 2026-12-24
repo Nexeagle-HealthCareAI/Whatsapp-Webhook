@@ -130,8 +130,17 @@ TWO_DOCTORS = [
     {"doctorId": "d2", "fullName": "Dr. B", "hospitalName": "Purnea General Hospital", "city": "Purnea"},
 ]
 
-_FUTURE_1 = (date.today() + timedelta(days=2)).isoformat()
-_FUTURE_2 = (date.today() + timedelta(days=3)).isoformat()
+def _clinic_today():
+    """Today's date at the clinic (settings.clinic_timezone), the way the app counts it. NOT date.today(): CI runs on
+    UTC, a calendar day behind IST from 00:00 to 05:30 IST."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from app.config import settings
+    return datetime.now(ZoneInfo(settings.clinic_timezone)).date()
+
+
+_FUTURE_1 = (_clinic_today() + timedelta(days=2)).isoformat()
+_FUTURE_2 = (_clinic_today() + timedelta(days=3)).isoformat()
 
 APPT_AT_HOSP1 = AppointmentDetail(appointmentId="appt-1", doctorName="Dr. A", apptDate=_FUTURE_1, statusCode="BOOKED")
 APPT_AT_HOSP2 = AppointmentDetail(appointmentId="appt-2", doctorName="Dr. C", apptDate=_FUTURE_2, statusCode="BOOKED")

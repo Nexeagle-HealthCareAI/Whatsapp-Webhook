@@ -38,6 +38,11 @@ async def _notify_patient_of_failure(client: httpx.AsyncClient, phone: str) -> N
         logger.exception("Also failed to send the failure notice to %s", mask_phone(phone))
 
 
+def _trail(job: dict) -> dict:
+    """The timing trail saved with a processed message: Meta's send time, when our webhook received it, the type."""
+    return {"sent_at": job.get("sent_at"), "received_at": job.get("received_at"), "input_type": job.get("input_type")}
+
+
 async def handle_job(client: httpx.AsyncClient, redis, raw_job: str, job: dict) -> None:
     message_id = job.get("message_id")
     sender = job["sender"]
@@ -78,11 +83,11 @@ async def handle_job(client: httpx.AsyncClient, redis, raw_job: str, job: dict) 
                 )
                 await _notify_patient_of_failure(client, sender)
                 if message_id:
-                    await db.mark_message_processed(message_id)
+                    await db.mark_message_processed(message_id, **_trail(job))
                 return
 
         if message_id:
-            await db.mark_message_processed(message_id)
+            await db.mark_message_processed(message_id, **_trail(job))
     finally:
         # Peer-review P0: whatever happened above -- success, give-up, or an exception that
         # escaped both of those (shouldn't happen, but this must not leave the job stranded
