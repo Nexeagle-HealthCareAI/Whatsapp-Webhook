@@ -134,6 +134,10 @@ class Settings(BaseSettings):
     # Also save every gateway call (timings, providers, error kinds; never message text) to dbo.llm_call_log,
     # off the message path (app/llm/trace_store.py). Only has an effect while llm_gateway_mode is shadow or on.
     llm_call_log: bool = False
+    # Share each provider's circuit-breaker open window between worker processes through Redis
+    # (app/llm/breaker_shared.py), so one process seeing a 429 makes all of them back off. Off = every
+    # process keeps its own breakers, as before. Only has an effect while llm_gateway_mode is shadow or on.
+    llm_breaker_shared: bool = False
     # Token for GET /internal/obs/summary (CMS dashboard). Unset = the endpoint answers 404, i.e. off.
     obs_internal_token: str = ""
 
