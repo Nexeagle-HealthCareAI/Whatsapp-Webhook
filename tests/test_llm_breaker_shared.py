@@ -100,6 +100,52 @@ def test_trip_in_one_process_opens_the_other():
     asyncio.run(go())
 
 
+def test_close_in_one_process_closes_the_adopted_window_in_the_other():
+    async def go():
+        clock, wall, redis, sa, sb, a, b = world()
+        a.trip(120)
+        await settle()
+        await sb.refresh_once()
+        check(b.state == "open", "B adopted A's window")
+        a._close()                                  # A's probe succeeded
+        await settle()
+        await sb.refresh_once()
+        check(b.state == "closed" and b.allow() is True, "A closing closes the window B adopted from it, without waiting for its end")
+        check(b._open_s == b.base_open_s, "and B's next window starts from the base length again")
+    asyncio.run(go())
+
+
+def test_a_window_this_process_opened_is_not_closed_by_a_missing_key():
+    async def go():
+        clock, wall, redis, sa, sb, a, b = world()
+        b.trip(60)                                  # B's own publish has not run yet: no key in Redis
+        await sb.refresh_once()
+        check(b.state == "open", "B's own window survives a refresh that finds no key")
+        await settle()
+        a.trip(30)
+        await settle()
+        await sb.refresh_once()
+        b.trip(200)                                 # B extends it itself: now it is B's own window
+        await settle()
+        a._close()
+        await settle()
+        await sb.refresh_once()
+        check(b.state == "open", "a window B extended itself is not closed by A's close")
+    asyncio.run(go())
+
+
+def test_close_is_ignored_when_redis_is_down():
+    async def go():
+        clock, wall, redis, sa, sb, a, b = world()
+        a.trip(120)
+        await settle()
+        await sb.refresh_once()
+        redis.down = True
+        await sb.refresh_once()                     # a failed refresh leaves the local copy alone
+        check(b.state == "open", "Redis down: an adopted window stays open (no close is invented from an error)")
+    asyncio.run(go())
+
+
 def test_failure_rate_open_is_shared():
     async def go():
         clock, wall, redis, sa, sb, a, b = world()
@@ -227,6 +273,9 @@ def test_switch():
 
 if __name__ == "__main__":
     test_trip_in_one_process_opens_the_other()
+    test_close_in_one_process_closes_the_adopted_window_in_the_other()
+    test_a_window_this_process_opened_is_not_closed_by_a_missing_key()
+    test_close_is_ignored_when_redis_is_down()
     test_failure_rate_open_is_shared()
     test_later_end_time_is_not_overwritten()
     test_redis_down_changes_nothing()

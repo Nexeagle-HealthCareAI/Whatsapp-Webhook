@@ -60,13 +60,40 @@ async def acquire_send_slot(redis, limit_per_sec: int) -> None:
         await asyncio.sleep(0.05)
 
 
-async def requeue_with_backoff(redis, job: dict, max_attempts: int) -> None:
+def describe_failure(status: int | None, body: str | None = None, error: str | None = None) -> dict:
+    """Why a send failed, kept on the dead-lettered job: the HTTP status, Meta's error code and message when the
+    body is Meta's JSON error, or the transport error name. Short and free of message text. Meta's error text
+    names no phone number, but it is cut to 200 characters anyway."""
+    info: dict = {"status": status, "at": time.time()}
+    if error:
+        info["reason"] = error[:200]
+    if body:
+        try:
+            err = (json.loads(body) or {}).get("error") or {}
+            if err.get("code") is not None:
+                info["code"] = err.get("code")
+            if err.get("error_subcode") is not None:
+                info["subcode"] = err.get("error_subcode")
+            info["reason"] = str(err.get("message") or body)[:200]
+        except (ValueError, AttributeError, TypeError):
+            info["reason"] = str(body)[:200]
+    return info
+
+
+async def dead_letter(redis, job: dict, failure: dict | None = None) -> None:
+    """Park a job that will not be retried, with the reason, where a human can see it."""
+    if failure:
+        job["failure"] = failure
+    await redis.lpush(DEAD_KEY, json.dumps(job))
+
+
+async def requeue_with_backoff(redis, job: dict, max_attempts: int, failure: dict | None = None) -> None:
     """A transient failure -- try again shortly, waiting longer each time. After
     max_attempts, give up and move it somewhere a human can see it instead of retrying
-    forever."""
+    forever (with `failure`, the reason for the last attempt, when the caller has one)."""
     job["attempt"] = job.get("attempt", 0) + 1
     if job["attempt"] >= max_attempts:
-        await redis.lpush(DEAD_KEY, json.dumps(job))
+        await dead_letter(redis, job, failure)
         return
     delay = min(2 ** job["attempt"], 60)  # 2s, 4s, 8s, 16s, ... capped at 60s
     ready_at = time.time() + delay

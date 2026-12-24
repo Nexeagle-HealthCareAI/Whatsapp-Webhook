@@ -27,10 +27,11 @@ import httpx
 
 from app.config import settings
 from app.messengers.outbound_queue import (
-    DEAD_KEY,
     OUTBOX_KEY,
     PROCESSING_KEY,
     acquire_send_slot,
+    dead_letter,
+    describe_failure,
     promote_ready_delayed_jobs,
     requeue_with_backoff,
 )
@@ -55,7 +56,10 @@ async def _attempt_send(client: httpx.AsyncClient, redis, raw_job: str) -> None:
         )
     except httpx.TransportError as exc:
         logger.warning("Transport error sending to %s, will retry: %s", mask_phone(job["payload"].get("to")), exc)
-        await requeue_with_backoff(redis, job, settings.whatsapp_send_max_attempts)
+        await requeue_with_backoff(
+            redis, job, settings.whatsapp_send_max_attempts,
+            describe_failure(None, error=f"transport error: {type(exc).__name__}"),
+        )
         await redis.lrem(PROCESSING_KEY, 1, raw_job)
         return
 
@@ -65,11 +69,13 @@ async def _attempt_send(client: httpx.AsyncClient, redis, raw_job: str) -> None:
     if response.status_code == 429 or response.status_code >= 500:
         # Meta said slow down, or had its own hiccup -- not this message's fault.
         logger.warning("WhatsApp send to %s got %s, requeuing with backoff", to_masked, response.status_code)
-        await requeue_with_backoff(redis, job, settings.whatsapp_send_max_attempts)
+        await requeue_with_backoff(
+            redis, job, settings.whatsapp_send_max_attempts, describe_failure(response.status_code, response.text)
+        )
     elif response.status_code >= 400:
         # Genuinely bad request (bad number, malformed payload) -- retrying won't help.
         logger.error("Permanently failed WhatsApp send to %s: %s", to_masked, response.text)
-        await redis.lpush(DEAD_KEY, raw_job)
+        await dead_letter(redis, job, describe_failure(response.status_code, response.text))
     else:
         logger.info("Sent to %s -> %s", to_masked, response.status_code)
 
